@@ -1,138 +1,111 @@
 .approach {
-  background: var(--white);
+  background: var(--grey);
 }
 
 .head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin-bottom: clamp(40px, 5vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.head > div {
+  flex: 1 1 460px;
 }
 
 .head > p {
+  flex: 1 1 320px;
+  max-width: 34em;
   margin-top: 0;
 }
 
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 32px;
+  margin-top: clamp(44px, 5vw, 68px);
 }
 
 .step {
-  position: relative;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.step::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cyan-400);
-  box-shadow: 0 0 0 4px rgba(69, 216, 236, 0.16);
+  padding-top: 26px;
+  border-top: 1px solid var(--grey-line);
 }
 
 .number {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 3.6vw, 3.5rem);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.5rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--navy-900);
+  letter-spacing: -0.01em;
+  color: var(--cyan-ink);
 }
 
 .step h3 {
-  margin-top: 16px;
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  margin-top: 22px;
+  font-size: 1.35rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--navy);
 }
 
 .step p {
   margin-top: 10px;
   font-size: 15px;
   line-height: 1.68;
-  color: var(--slate);
+  color: var(--body);
 }
 
 .banner {
-  --focus-ring: var(--cyan-400);
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 22px 32px;
-  margin-top: clamp(52px, 6vw, 80px);
-  padding: clamp(28px, 3.6vw, 46px) clamp(24px, 4vw, 52px);
+  gap: 24px 40px;
+  margin-top: clamp(52px, 6vw, 84px);
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--cyan);
   border-radius: var(--radius-lg);
-  background: var(--navy-900);
-  color: var(--white);
+  color: var(--navy);
 }
 
-.banner::before {
-  content: "";
-  position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(69, 216, 236, 0.18), transparent 65%);
-  pointer-events: none;
-}
-
-.banner > * {
-  position: relative;
-  z-index: 1;
+.banner > div {
+  flex: 1 1 420px;
 }
 
 .banner h3 {
-  max-width: 20em;
-  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  max-width: 22em;
+  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  color: var(--navy);
 }
 
 .banner p {
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 15px;
-  line-height: 1.6;
-  color: rgba(214, 228, 244, 0.74);
+  line-height: 1.55;
+  color: rgba(16, 27, 50, 0.78);
 }
 
-@media (min-width: 640px) {
+.banner :focus-visible {
+  outline-color: var(--navy);
+}
+
+@media (min-width: 680px) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 28px;
+    gap: 36px 32px;
   }
 }
 
-@media (min-width: 900px) {
-  .head {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: end;
-  }
-
-  .head > p {
-    padding-bottom: 6px;
-  }
-}
-
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(20px, 2.8vw, 40px);
+    gap: 0 36px;
   }
 }

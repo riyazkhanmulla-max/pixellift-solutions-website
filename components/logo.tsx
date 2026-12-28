@@ -14,7 +14,7 @@ export default function Logo({ href = "/#home", onClick }: LogoProps) {
         <rect x="3" y="4" width="13" height="13" rx="3.5" fill="currentColor" />
         <rect x="3" y="20" width="13" height="13" rx="3.5" fill="currentColor" />
         <rect x="20" y="20" width="13" height="13" rx="3.5" fill="currentColor" />
-        <rect x="22" y="2" width="13" height="13" rx="3.5" fill="var(--cyan-400)" transform="rotate(7 28.5 8.5)" />
+        <rect x="22" y="2" width="13" height="13" rx="3.5" fill="var(--cyan)" transform="rotate(7 28.5 8.5)" />
       </svg>
       <span className={styles.wordmark}>
         <span className={styles.name}>PixelLift</span>

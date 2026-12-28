@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Sora } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sora = Sora({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sora",
+  variable: "--font-instrument-sans",
   display: "swap"
 });
 
-const plex = IBM_Plex_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap"
 });
 
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050f1e",
+  themeColor: "#101B32",
   colorScheme: "light"
 };
 
@@ -101,7 +102,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${plex.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>
       <body>
         <a className="skipLink" href="#main-content">
           Skip to main content

@@ -130,7 +130,7 @@ export default function ContactForm() {
       </div>
 
       <div className={styles.submitRow}>
-        <button className={`btn btnNavy ${styles.submit}`} type="submit" disabled={state === "sending"}>
+        <button className={`btn btnCyan ${styles.submit}`} type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Send enquiry"}
           {state === "sending" ? (
             <LoaderCircle className={styles.spinner} size={17} aria-hidden="true" />

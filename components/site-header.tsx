@@ -257,7 +257,7 @@ export default function SiteHeader() {
 
         <div className={styles.actions}>
           <Link href="/#contact" className={`btn btnCyan ${styles.headerCta}`}>
-            Discuss Your Business Needs
+            Discuss your business needs
             <ArrowUpRight size={16} className="btnIcon" aria-hidden="true" />
           </Link>
           <button
@@ -341,7 +341,7 @@ export default function SiteHeader() {
             className={`btn btnCyan ${styles.mobileCta}`}
             onClick={mobileLinkClick("/#contact")}
           >
-            Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
+            Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>
           <p className={styles.mobileRegion}>
             AI-powered business transformation · India · UAE · Middle East

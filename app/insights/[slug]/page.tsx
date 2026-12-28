@@ -173,7 +173,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <Link href="/#contact" className="btn btnCyan">
-                  Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
+                  Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
                 </Link>
               </div>
             </div>

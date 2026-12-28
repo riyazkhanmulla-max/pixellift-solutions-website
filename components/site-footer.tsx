@@ -94,7 +94,7 @@ export default function SiteFooter() {
               )}
               <li>
                 <Link href="/#contact" className={styles.contactCta}>
-                  Discuss your business needs
+                  Start a conversation
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </li>
