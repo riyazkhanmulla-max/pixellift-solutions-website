@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboutPixeLift from "@/components/about-pixelift";
 import Approach from "@/components/approach";
 import Leadership from "@/components/leadership";
 import MissionVision from "@/components/mission-vision";
@@ -26,10 +27,11 @@ export default function AboutPage() {
           eyebrow="About PixeLift Solutions"
           crumb="About"
           title="Technology that moves business forward."
-          lead="PixeLift Solutions is an independent technology consulting initiative focused on helping businesses identify technology opportunities, improve operational efficiency and adopt practical digital solutions."
+          lead="Led by a consultant with approximately 30 years of IT experience, we help organisations across India, UAE and the Middle East turn technology into practical business advantage."
           primaryCta={{ href: "/contact", label: "Discuss Your Business Needs" }}
           secondaryCta={{ href: "/solutions", label: "Explore Our Solutions" }}
         />
+        <AboutPixeLift showMoreLink={false} />
         <MissionVision tone="light" />
         <Leadership />
         <WhyPixeLift showAboutLink={false} />

@@ -35,7 +35,7 @@ const focusAreas = [
   }
 ];
 
-export default function AboutPixeLift() {
+export default function AboutPixeLift({ showMoreLink = true }: { showMoreLink?: boolean }) {
   return (
     <section id="about-pixelift" className={`section ${styles.about}`} aria-labelledby="about-pixelift-title">
       <div className="container">
@@ -57,9 +57,11 @@ export default function AboutPixeLift() {
               Our approach combines business understanding, technology consulting and access to suitable
               independent implementation capabilities.
             </p>
-            <Link href="/about" className="textLink">
-              More about PixeLift Solutions <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
-            </Link>
+            {showMoreLink && (
+              <Link href="/about" className="textLink">
+                More about PixeLift Solutions <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
 
