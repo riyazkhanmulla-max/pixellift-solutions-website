@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getInsight } from "@/lib/insights";
+import { getProject } from "@/lib/projects";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,20 +40,16 @@ function loadFonts(): CardFont[] {
   return cachedFonts;
 }
 
-// The card renderer decodes JPEG and PNG but not WebP, so article art is read from
-// the JPEG sibling that sits beside each source image in /public/images/insights.
+// The card renderer decodes JPEG and PNG but not WebP, so artwork is read from
+// the JPEG sibling that sits beside each source image in /public/images.
 const CARD_IMAGE_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".png": "image/png"
 };
 
-function loadInsightPhoto(slug: string | null) {
-  if (!slug) return null;
-  const article = getInsight(slug);
-  if (!article) return null;
-  const src = article.image.src;
-  if (!src.startsWith("/images/insights/")) return null;
+function loadCardImage(src: string | undefined) {
+  if (!src || !src.startsWith("/images/")) return null;
   const cardSrc = src.replace(/\.webp$/i, ".jpg");
   const mime = CARD_IMAGE_TYPES[cardSrc.slice(cardSrc.lastIndexOf(".")).toLowerCase()];
   if (!mime) return null;
@@ -62,6 +59,16 @@ function loadInsightPhoto(slug: string | null) {
   } catch {
     return null;
   }
+}
+
+function loadInsightPhoto(slug: string | null) {
+  if (!slug) return null;
+  return loadCardImage(getInsight(slug)?.image.src);
+}
+
+function loadProjectPhoto(slug: string | null) {
+  if (!slug) return null;
+  return loadCardImage(getProject(slug)?.image.src);
 }
 
 function cleanText(value: string | null, maxLength: number, fallback: string) {
@@ -80,6 +87,12 @@ function headlineSize(title: string) {
   if (title.length <= 86) return 52;
   if (title.length <= 105) return 46;
   return 42;
+}
+
+function compactHeadlineSize(title: string) {
+  if (title.length <= 42) return 58;
+  if (title.length <= 60) return 52;
+  return 46;
 }
 
 function LogoMark({ size }: { size: number }) {
@@ -141,12 +154,12 @@ function LogoMark({ size }: { size: number }) {
   );
 }
 
-function Headline({ title, width }: { title: string; width: number }) {
+function Headline({ title, width, compact }: { title: string; width: number; compact?: boolean }) {
   return (
     <div
       style={{
         display: "flex",
-        fontSize: headlineSize(title),
+        fontSize: compact ? compactHeadlineSize(title) : headlineSize(title),
         fontWeight: 600,
         lineHeight: 1.08,
         letterSpacing: "-0.03em",
@@ -159,7 +172,17 @@ function Headline({ title, width }: { title: string; width: number }) {
   );
 }
 
-function OgCard({ title, eyebrow, photo }: { title: string; eyebrow: string; photo: string | null }) {
+function OgCard({
+  title,
+  eyebrow,
+  backdrop,
+  preview
+}: {
+  title: string;
+  eyebrow: string;
+  backdrop: string | null;
+  preview: string | null;
+}) {
   return (
     <div
       style={{
@@ -173,10 +196,10 @@ function OgCard({ title, eyebrow, photo }: { title: string; eyebrow: string; pho
         fontFamily: "Instrument Sans"
       }}
     >
-      {photo ? (
+      {backdrop ? (
         <>
           <img
-            src={photo}
+            src={backdrop}
             alt=""
             width={WIDTH}
             height={HEIGHT}
@@ -299,10 +322,38 @@ function OgCard({ title, eyebrow, photo }: { title: string; eyebrow: string; pho
                 {eyebrow}
               </div>
             </div>
-            <Headline title={title} width={photo ? 640 : 770} />
+            <Headline title={title} width={backdrop ? 640 : preview ? 448 : 770} compact={Boolean(preview)} />
           </div>
 
-          {photo ? null : (
+          {backdrop ? null : preview ? (
+            <div
+              style={{
+                display: "flex",
+                position: "relative",
+                width: 556,
+                height: 348,
+                flexShrink: 0,
+                borderRadius: 18,
+                overflow: "hidden",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
+                backgroundColor: NAVY,
+                boxShadow: "0 34px 80px rgba(2, 8, 20, 0.68), 0 0 0 1px rgba(57, 201, 229, 0.14)"
+              }}
+            >
+              <img
+                src={preview}
+                alt=""
+                width={556}
+                height={348}
+                style={{
+                  width: 556,
+                  height: 348,
+                  borderRadius: 17,
+                  objectFit: "cover"
+                }}
+              />
+            </div>
+          ) : (
             <div
               style={{
                 display: "flex",
@@ -347,9 +398,10 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const title = cleanText(searchParams.get("title"), 120, DEFAULT_TITLE);
   const eyebrow = cleanText(searchParams.get("eyebrow"), 64, DEFAULT_EYEBROW);
-  const photo = loadInsightPhoto(searchParams.get("insight"));
+  const backdrop = loadInsightPhoto(searchParams.get("insight"));
+  const preview = loadProjectPhoto(searchParams.get("project"));
 
-  const image = new ImageResponse(<OgCard title={title} eyebrow={eyebrow} photo={photo} />, {
+  const image = new ImageResponse(<OgCard title={title} eyebrow={eyebrow} backdrop={backdrop} preview={preview} />, {
     width: WIDTH,
     height: HEIGHT,
     fonts: loadFonts()

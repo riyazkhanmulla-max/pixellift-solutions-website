@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description: project.seo.description,
     path: `/solutions/${project.slug}`,
     ogTitle: project.title,
-    ogEyebrow: `${project.status} · ${project.category}`
+    ogEyebrow: `${project.status} · ${project.category}`,
+    ogPhoto: { kind: "project", slug: project.slug }
   });
 }
 

@@ -7,17 +7,19 @@ export const companyTagline = "Technology That Moves Business Forward.";
 const defaultOgTitle = "Make Your Business Smarter. Faster. Better.";
 const defaultOgEyebrow = "AI-powered business transformation & technology consulting";
 
+export type OgPhoto = { kind: "insight" | "project"; slug: string };
+
 export function ogImage({
   title = defaultOgTitle,
   eyebrow = defaultOgEyebrow,
-  insight
+  photo
 }: {
   title?: string;
   eyebrow?: string;
-  insight?: string;
+  photo?: OgPhoto;
 } = {}) {
   const params: Record<string, string> = { title, eyebrow };
-  if (insight) params.insight = insight;
+  if (photo) params[photo.kind] = photo.slug;
   const query = new URLSearchParams(params).toString();
   return {
     url: `/og?${query}`,
@@ -32,16 +34,18 @@ export function pageMetadata({
   description,
   path,
   ogTitle,
-  ogEyebrow
+  ogEyebrow,
+  ogPhoto
 }: {
   title: string;
   description: string;
   path: string;
   ogTitle?: string;
   ogEyebrow?: string;
+  ogPhoto?: OgPhoto;
 }): Metadata {
   const fullTitle = `${title} | PixeLift Solutions`;
-  const image = ogImage({ title: ogTitle ?? title, eyebrow: ogEyebrow });
+  const image = ogImage({ title: ogTitle ?? title, eyebrow: ogEyebrow, photo: ogPhoto });
 
   return {
     title,
