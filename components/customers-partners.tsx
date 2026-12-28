@@ -13,37 +13,37 @@ const customers: Organisation[] = [
     name: "Loksewa Social Foundation",
     sector: "Social impact · Pune",
     description:
-      "An NGO working across hunger relief, education, healthcare and women's livelihoods in and around Pune.",
+      "A Pune-based NGO working to end hunger and improve access to education, healthcare and livelihoods for women.",
     href: "https://loksewa.org.in/home-1"
   },
   {
     name: "Target Advertising",
     sector: "Outdoor media · Pune",
     description:
-      "A Pune outdoor advertising specialist placing hoardings and billboards across the city since 1988.",
+      "One of Pune's long-established outdoor media firms, placing hoardings and billboards across the city since 1988.",
     href: "https://targetadvt.com"
   },
   {
     name: "Vitesse Technology",
     sector: "Technology services",
     description:
-      "An IT and infrastructure solutions partner delivering dependable technology services to growing businesses."
+      "A technology services provider that works with PixelLift on IT and digital projects."
   }
 ];
 
 const partners: Organisation[] = [
   {
     name: "CoReCo Technologies",
-    sector: "AI & software development · Pune",
+    sector: "AI & software engineering · Pune",
     description:
-      "Applies generative AI, data management and custom software development to business transformation.",
+      "A Pune engineering firm applying generative AI, data and custom software to business transformation.",
     href: "https://corecotechnologies.com"
   },
   {
     name: "InfiDocs Technologies",
-    sector: "Oracle ERP consulting · Pune",
+    sector: "Oracle consulting · Pune",
     description:
-      "An Oracle-certified partner delivering ERP, CRM, analytics and managed services for enterprise teams.",
+      "An Oracle-certified partner helping enterprises implement, run and modernise Oracle ERP, cloud and analytics.",
     href: "https://infidocs.com"
   }
 ];
@@ -88,12 +88,13 @@ export default function CustomersPartners() {
           <div>
             <p className="eyebrow">Customers &amp; partners</p>
             <h2 id="customers-title" className="sectionTitle">
-              Organisations that trust us with work that matters.
+              Good work depends on who you work with.
             </h2>
           </div>
           <p className="sectionLead">
-            From social impact organisations to specialist technology firms, we build long-term
-            relationships with the customers and partners who rely on PixelLift across Pune and beyond.
+            An NGO, a long-established outdoor media firm and a group of technology specialists.
+            Different sectors, different briefs — and the same expectation of us: understand the
+            business first, then recommend what fits.
           </p>
         </div>
 
