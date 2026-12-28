@@ -34,12 +34,12 @@
 
 .number {
   display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 2.5rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--cyan-ink);
 }
 

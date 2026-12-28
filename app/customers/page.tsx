@@ -22,7 +22,7 @@ export default function CustomersPage() {
           eyebrow="Customers & partners"
           crumb="Customers & partners"
           title="Good work depends on who you work with."
-          lead="An NGO, a long-established outdoor media firm and a group of technology specialists. Different sectors, different briefs — and the same expectation of us: understand the business first, then recommend what fits."
+          lead="An NGO, a long-established outdoor media firm, and a group of technology and digital marketing specialists. Different sectors, different briefs — and the same expectation of us: understand the business first, then recommend what fits."
         />
         <CustomersPartners showHeader={false} />
         <CtaBand

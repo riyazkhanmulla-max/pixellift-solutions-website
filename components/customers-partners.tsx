@@ -45,6 +45,13 @@ const partners: Organisation[] = [
     description:
       "An Oracle-certified partner helping enterprises implement, run and modernise Oracle ERP, cloud and analytics.",
     href: "https://infidocs.com"
+  },
+  {
+    name: "Bicads Digital Pvt. Ltd.",
+    sector: "Digital marketing & web development · Pune",
+    description:
+      "A digital marketing and web development agency helping growing businesses get found through SEO, paid campaigns, social media, branding and high-performing websites.",
+    href: "https://bicads.com"
   }
 ];
 
@@ -97,9 +104,9 @@ export default function CustomersPartners({ showHeader = true }: CustomersPartne
               </h2>
             </div>
             <p className="sectionLead">
-              An NGO, a long-established outdoor media firm and a group of technology specialists.
-              Different sectors, different briefs — and the same expectation of us: understand the
-              business first, then recommend what fits.
+              An NGO, a long-established outdoor media firm, and a group of technology and digital
+              marketing specialists. Different sectors, different briefs — and the same expectation
+              of us: understand the business first, then recommend what fits.
             </p>
           </div>
         ) : (

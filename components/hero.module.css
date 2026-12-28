@@ -62,17 +62,14 @@
 }
 
 .titleEditorial {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-style: italic;
-  font-size: 1.14em;
-  line-height: 1.02;
-  letter-spacing: -0.012em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.045em;
 }
 
 .dot {
   color: var(--cyan);
-  font-style: normal;
 }
 
 .lead {
