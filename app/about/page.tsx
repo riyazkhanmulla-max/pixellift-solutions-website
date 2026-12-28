@@ -7,6 +7,7 @@ import Experience from "@/components/about/experience";
 import Purpose from "@/components/about/purpose";
 import SelectedWork from "@/components/about/selected-work";
 import WhoWeAre from "@/components/about/who-we-are";
+import MetricsBand from "@/components/metrics-band";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { pageMetadata } from "@/lib/site";
@@ -27,6 +28,7 @@ export default function AboutPage() {
       <main id="main-content" tabIndex={-1}>
         <AboutHero />
         <WhoWeAre />
+        <MetricsBand />
         <Purpose />
         <Experience />
         <ApproachProcess />

@@ -1,4 +1,4 @@
-import styles from "./home-metrics.module.css";
+import styles from "./metrics-band.module.css";
 
 const metrics = [
   { value: "250", unit: "+", label: "Enterprise implementations delivered" },
@@ -6,12 +6,12 @@ const metrics = [
   { value: "30", unit: "yrs", label: "Average consultant experience" }
 ];
 
-export default function HomeMetrics() {
+export default function MetricsBand() {
   return (
-    <section className={`${styles.band} darkSurface`} aria-labelledby="home-metrics-title">
+    <section className={`${styles.band} darkSurface`} aria-labelledby="metrics-band-title">
       <div className={`container ${styles.inner}`}>
-        <h2 id="home-metrics-title" className="srOnly">
-          PixeLift Solutions at a glance
+        <h2 id="metrics-band-title" className="srOnly">
+          PixeLift Solutions in numbers
         </h2>
         <dl className={styles.list}>
           {metrics.map(({ value, unit, label }) => (
