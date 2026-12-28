@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ogImage, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument-sans",
+  variable: "--font-inter",
   display: "swap"
 });
 
@@ -107,7 +106,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={instrumentSans.variable}
+      className={inter.variable}
     >
       <body id="top">
         <a className="skipLink" href="#main-content">

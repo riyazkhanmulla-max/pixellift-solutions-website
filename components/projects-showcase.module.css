@@ -74,7 +74,7 @@
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
   font-variant-numeric: tabular-nums;
   color: var(--cyan);
 }
@@ -142,7 +142,7 @@
   font-size: clamp(1.85rem, 3vw, 2.7rem);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.013em;
   color: var(--white);
 }
 
@@ -238,7 +238,7 @@
   font-size: clamp(1.35rem, 1.8vw, 1.6rem);
   font-weight: 600;
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.010em;
   color: var(--white);
   text-wrap: balance;
 }

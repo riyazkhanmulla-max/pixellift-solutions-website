@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Bot,
   ChartNoAxesCombined,
@@ -60,8 +59,8 @@ export default function Hero() {
             <Link href="/contact" className="btn btnCyan">
               Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
             </Link>
-            <Link href="/#solutions" className="btn btnOutline">
-              Explore Our Solutions <ArrowDown size={16} aria-hidden="true" />
+            <Link href="/solutions" className="btn btnOutline">
+              Explore Our Solutions <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
             </Link>
           </div>
 

@@ -172,7 +172,7 @@
   font-size: clamp(1.5rem, 2vw, 1.9rem);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
   color: var(--navy);
 }
 

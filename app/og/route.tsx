@@ -32,9 +32,9 @@ let cachedFonts: CardFont[] | undefined;
 function loadFonts(): CardFont[] {
   if (!cachedFonts) {
     cachedFonts = ([400, 500, 600, 700] as const).map((weight) => {
-      const file = readFileSync(join(process.cwd(), `assets/fonts/instrument-sans-${weight}.ttf`));
+      const file = readFileSync(join(process.cwd(), `assets/fonts/inter-${weight}.ttf`));
       const data = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
-      return { name: "Instrument Sans", data, weight, style: "normal" };
+      return { name: "Inter", data, weight, style: "normal" };
     });
   }
   return cachedFonts;
@@ -193,7 +193,7 @@ function OgCard({
         overflow: "hidden",
         backgroundColor: NAVY_DEEP,
         color: ON_NAVY,
-        fontFamily: "Instrument Sans"
+        fontFamily: "Inter"
       }}
     >
       {backdrop ? (

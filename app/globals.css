@@ -34,7 +34,7 @@
   --error-line: rgba(154, 44, 44, 0.26);
 
   /* Typography */
-  --font-sans: var(--font-instrument-sans), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
 
@@ -94,7 +94,8 @@ h4 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
+  word-spacing: 0.04em;
   color: var(--navy);
 }
 
@@ -236,8 +237,8 @@ img {
   margin-top: 20px;
   font-size: clamp(2.05rem, 4.2vw, 3.5rem);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--navy);
   text-wrap: balance;
 }
