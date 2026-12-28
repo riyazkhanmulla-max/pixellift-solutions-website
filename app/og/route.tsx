@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { getInsight } from "@/lib/insights";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,6 +37,31 @@ function loadFonts(): CardFont[] {
     });
   }
   return cachedFonts;
+}
+
+// The card renderer decodes JPEG and PNG but not WebP, so article art is read from
+// the JPEG sibling that sits beside each source image in /public/images/insights.
+const CARD_IMAGE_TYPES: Record<string, string> = {
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png"
+};
+
+function loadInsightPhoto(slug: string | null) {
+  if (!slug) return null;
+  const article = getInsight(slug);
+  if (!article) return null;
+  const src = article.image.src;
+  if (!src.startsWith("/images/insights/")) return null;
+  const cardSrc = src.replace(/\.webp$/i, ".jpg");
+  const mime = CARD_IMAGE_TYPES[cardSrc.slice(cardSrc.lastIndexOf(".")).toLowerCase()];
+  if (!mime) return null;
+  try {
+    const file = readFileSync(join(process.cwd(), "public", cardSrc));
+    return `data:${mime};base64,${file.toString("base64")}`;
+  } catch {
+    return null;
+  }
 }
 
 function cleanText(value: string | null, maxLength: number, fallback: string) {
@@ -115,7 +141,7 @@ function LogoMark({ size }: { size: number }) {
   );
 }
 
-function Headline({ title }: { title: string }) {
+function Headline({ title, width }: { title: string; width: number }) {
   return (
     <div
       style={{
@@ -125,7 +151,7 @@ function Headline({ title }: { title: string }) {
         lineHeight: 1.08,
         letterSpacing: "-0.03em",
         color: "#ffffff",
-        maxWidth: 770
+        maxWidth: width
       }}
     >
       {title}
@@ -133,7 +159,7 @@ function Headline({ title }: { title: string }) {
   );
 }
 
-function OgCard({ title, eyebrow }: { title: string; eyebrow: string }) {
+function OgCard({ title, eyebrow, photo }: { title: string; eyebrow: string; photo: string | null }) {
   return (
     <div
       style={{
@@ -147,28 +173,67 @@ function OgCard({ title, eyebrow }: { title: string; eyebrow: string }) {
         fontFamily: "Instrument Sans"
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          inset: 0,
-          background: "radial-gradient(760px 560px at 84% 8%, rgba(57, 201, 229, 0.2), transparent 70%)"
-        }}
-      />
-      {GRID_LINES.map((x) => (
-        <div
-          key={x}
-          style={{
-            display: "flex",
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: x,
-            width: 1,
-            background: "rgba(255, 255, 255, 0.05)"
-          }}
-        />
-      ))}
+      {photo ? (
+        <>
+          <img
+            src={photo}
+            alt=""
+            width={WIDTH}
+            height={HEIGHT}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: WIDTH,
+              height: HEIGHT,
+              objectFit: "cover"
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, rgba(11, 20, 38, 1) 0%, rgba(11, 20, 38, 0.97) 38%, rgba(11, 20, 38, 0.86) 56%, rgba(11, 20, 38, 0.44) 76%, rgba(11, 20, 38, 0.14) 100%)"
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(180deg, rgba(11, 20, 38, 0.55) 0%, rgba(11, 20, 38, 0) 30%, rgba(11, 20, 38, 0) 66%, rgba(11, 20, 38, 0.74) 100%)"
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              inset: 0,
+              background: "radial-gradient(760px 560px at 84% 8%, rgba(57, 201, 229, 0.2), transparent 70%)"
+            }}
+          />
+          {GRID_LINES.map((x) => (
+            <div
+              key={x}
+              style={{
+                display: "flex",
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: x,
+                width: 1,
+                background: "rgba(255, 255, 255, 0.05)"
+              }}
+            />
+          ))}
+        </>
+      )}
 
       <div
         style={{
@@ -234,25 +299,27 @@ function OgCard({ title, eyebrow }: { title: string; eyebrow: string }) {
                 {eyebrow}
               </div>
             </div>
-            <Headline title={title} />
+            <Headline title={title} width={photo ? 640 : 770} />
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 252,
-              height: 252,
-              flexShrink: 0,
-              borderRadius: 60,
-              border: "1px solid rgba(255, 255, 255, 0.1)",
-              background: `linear-gradient(160deg, #172640 0%, ${NAVY} 55%, ${NAVY_DEEP} 100%)`,
-              boxShadow: "0 30px 70px rgba(4, 10, 22, 0.55)"
-            }}
-          >
-            <LogoMark size={152} />
-          </div>
+          {photo ? null : (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 252,
+                height: 252,
+                flexShrink: 0,
+                borderRadius: 60,
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                background: `linear-gradient(160deg, #172640 0%, ${NAVY} 55%, ${NAVY_DEEP} 100%)`,
+                boxShadow: "0 30px 70px rgba(4, 10, 22, 0.55)"
+              }}
+            >
+              <LogoMark size={152} />
+            </div>
+          )}
         </div>
 
         <div
@@ -280,8 +347,9 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const title = cleanText(searchParams.get("title"), 120, DEFAULT_TITLE);
   const eyebrow = cleanText(searchParams.get("eyebrow"), 64, DEFAULT_EYEBROW);
+  const photo = loadInsightPhoto(searchParams.get("insight"));
 
-  const image = new ImageResponse(<OgCard title={title} eyebrow={eyebrow} />, {
+  const image = new ImageResponse(<OgCard title={title} eyebrow={eyebrow} photo={photo} />, {
     width: WIDTH,
     height: HEIGHT,
     fonts: loadFonts()

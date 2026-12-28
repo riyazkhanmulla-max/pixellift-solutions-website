@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const path = `/insights/${article.slug}`;
   const socialImage = ogImage({
     title: article.title,
-    eyebrow: `Insights · ${article.category}`
+    eyebrow: `Insights · ${article.category}`,
+    insight: article.slug
   });
 
   return {

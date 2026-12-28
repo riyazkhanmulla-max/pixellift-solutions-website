@@ -9,12 +9,16 @@ const defaultOgEyebrow = "AI-powered business transformation & technology consul
 
 export function ogImage({
   title = defaultOgTitle,
-  eyebrow = defaultOgEyebrow
+  eyebrow = defaultOgEyebrow,
+  insight
 }: {
   title?: string;
   eyebrow?: string;
+  insight?: string;
 } = {}) {
-  const query = new URLSearchParams({ title, eyebrow }).toString();
+  const params: Record<string, string> = { title, eyebrow };
+  if (insight) params.insight = insight;
+  const query = new URLSearchParams(params).toString();
   return {
     url: `/og?${query}`,
     width: 1200,
