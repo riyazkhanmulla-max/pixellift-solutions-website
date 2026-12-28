@@ -76,23 +76,26 @@ export default function Leadership() {
     <section className={`section ${styles.leadership}`} aria-labelledby="leadership-title">
       <div className="container">
         <div className={styles.head} data-reveal>
-          <div>
-            <p className="eyebrow">Leadership &amp; experience</p>
-            <h2 id="leadership-title" className="sectionTitle">
+          <p className="eyebrow">Leadership &amp; experience</p>
+          <div className={styles.headGrid}>
+            <h2 id="leadership-title" className={`sectionTitle ${styles.title}`}>
               Three decades of IT experience, focused on practical transformation.
             </h2>
-          </div>
-          <div className={styles.intro}>
-            <p>
-              PixeLift Solutions is an independent technology consulting initiative led by a technology
-              consultant with approximately 30 years of professional IT experience—across enterprise
-              technology, software development, IT Service Management, global technical support, service
-              delivery, process improvement and business technology transformation.
-            </p>
-            <p>
-              That experience shapes how we work: understand the business first, assess honestly, and
-              recommend only what will genuinely improve how your organisation operates.
-            </p>
+            <div className={styles.intro}>
+              <p>
+                PixeLift Solutions is an independent technology consulting initiative led by a technology
+                consultant with approximately 30 years of professional IT experience—across:
+              </p>
+              <ul className={styles.focusList} aria-label="Experience across">
+                {experienceAreas.map(({ title }) => (
+                  <li key={title}>{title}</li>
+                ))}
+              </ul>
+              <p className={styles.principle}>
+                That experience shapes how we work: understand the business first, assess honestly, and
+                recommend only what will genuinely improve how your organisation operates.
+              </p>
+            </div>
           </div>
         </div>
 

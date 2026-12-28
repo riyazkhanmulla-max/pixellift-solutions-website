@@ -4,23 +4,60 @@
 
 .head {
   display: grid;
+  gap: 20px;
+}
+
+.headGrid {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px 64px;
   align-items: start;
 }
 
-.head h2 {
+.title {
+  margin-top: 0;
   max-width: 14em;
 }
 
 .intro {
   display: grid;
   gap: 16px;
-  max-width: 37em;
+  max-width: 35em;
   font-size: clamp(1rem, 1.1vw, 1.0625rem);
   line-height: 1.72;
   color: var(--body);
   text-wrap: pretty;
+}
+
+.focusList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px 24px;
+}
+
+.focusList li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.focusList li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+}
+
+.intro .principle {
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-line-strong);
+  font-weight: 500;
+  color: var(--navy);
 }
 
 .experience {
@@ -154,6 +191,12 @@
   background: rgba(57, 201, 229, 0.75);
 }
 
+@media (min-width: 480px) {
+  .focusList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 640px) {
   .experience {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -161,8 +204,8 @@
 }
 
 @media (min-width: 900px) {
-  .head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  .headGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr);
   }
 
   .experience {
