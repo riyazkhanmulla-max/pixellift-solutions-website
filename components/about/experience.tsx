@@ -22,8 +22,8 @@ export default function Experience() {
         <div className={styles.copy} data-reveal>
           <p className="eyebrow eyebrowLight">Experience and expertise</p>
           <h2 id="experience-title" className={`sectionTitle ${styles.title}`}>
-            Three decades of IT experience. A{" "}
-            <span className={styles.accent}>practical focus.</span>
+            Three decades of IT experience. A
+            <span className={styles.accent}>{" "}practical focus.</span>
           </h2>
           <p className="sectionLead">
             The expertise behind PixeLift Solutions comes from approximately 30 years of hands-on
