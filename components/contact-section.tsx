@@ -18,9 +18,9 @@ export default function ContactSection() {
         <div className={styles.grid}>
           <div className={styles.copy} data-reveal>
             <p className="eyebrow eyebrowLight">Start a conversation</p>
-            <h2 id="contact-title" className={`sectionTitle ${styles.title}`}>
+            <h1 id="contact-title" className={`sectionTitle ${styles.title}`}>
               Tell us what&apos;s slowing your business down. We&apos;ll help you see what&apos;s possible.
-            </h2>
+            </h1>
             <p className={`sectionLead leadLight ${styles.lead}`}>
               Share the business challenge you&apos;re facing or the outcome you have in mind. We&apos;ll
               take the time to understand how your business works today and come back with a sensible next
