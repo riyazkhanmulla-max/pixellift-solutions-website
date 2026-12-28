@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { contactEmail, getWhatsAppUrl } from "@/lib/site";
@@ -31,7 +32,17 @@ export default function SiteFooter() {
 
   return (
     <footer className={`${styles.footer} darkSurface`}>
-      <div className="container">
+      <div className={styles.backdrop} aria-hidden="true">
+        <Image
+          src="/images/footer/footer-backdrop.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className={styles.backdropImage}
+        />
+      </div>
+      <div className={styles.scrim} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
         <div className={styles.top}>
           <nav className={styles.col} aria-label="Company">
             <h2 className={styles.colTitle}>Company</h2>
