@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import Logo from "@/components/logo";
 import { contactEmail, getWhatsAppUrl } from "@/lib/site";
 import styles from "./site-footer.module.css";
 
@@ -34,16 +33,6 @@ export default function SiteFooter() {
     <footer className={`${styles.footer} darkSurface`}>
       <div className="container">
         <div className={styles.top}>
-          <div className={styles.brand}>
-            <Logo href="/" />
-            <p className={styles.positioning}>
-              An independent technology consulting initiative helping businesses across India, UAE and the
-              Middle East transform operations, improve customer experiences and adopt practical digital
-              solutions.
-            </p>
-            <p className={styles.tagline}>Technology That Moves Business Forward.</p>
-          </div>
-
           <nav className={styles.col} aria-label="Company">
             <h2 className={styles.colTitle}>Company</h2>
             <ul>

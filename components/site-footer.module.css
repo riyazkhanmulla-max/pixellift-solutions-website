@@ -11,27 +11,6 @@
   padding-block: clamp(52px, 6vw, 80px) 48px;
 }
 
-.brand {
-  max-width: 330px;
-}
-
-.positioning {
-  margin-top: 22px;
-  font-size: 14px;
-  line-height: 1.68;
-  color: var(--on-navy-muted);
-}
-
-.tagline {
-  margin-top: 18px;
-  font-family: var(--font-display);
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.005em;
-  color: var(--cyan);
-}
-
 .col {
   min-width: 0;
 }
@@ -122,7 +101,7 @@
 
 @media (min-width: 1080px) {
   .top {
-    grid-template-columns: 1.55fr 0.7fr 0.95fr 1fr 1.05fr;
-    gap: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px);
   }
 }
