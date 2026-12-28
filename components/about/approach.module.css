@@ -3,10 +3,9 @@
 }
 
 .head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 1.8vw, 26px);
 }
 
 .title {
@@ -26,7 +25,7 @@
 }
 
 .lead {
-  max-width: 32em;
+  max-width: none;
   margin-top: 0;
 }
 
@@ -115,10 +114,6 @@
 }
 
 @media (max-width: 900px) {
-  .head {
-    grid-template-columns: 1fr;
-  }
-
   .stages {
     grid-template-columns: 1fr;
     margin-top: clamp(36px, 7vw, 56px);
