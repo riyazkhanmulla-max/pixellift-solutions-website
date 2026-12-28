@@ -38,7 +38,7 @@ export default function Approach() {
           <div>
             <p className="eyebrow">Our engagement approach</p>
             <h2 id="approach-title" className="sectionTitle">
-              A consulting-led path from first conversation to lasting improvement.
+              From first conversation to lasting improvement.
             </h2>
           </div>
           <p className="sectionLead">
@@ -67,7 +67,7 @@ export default function Approach() {
 
         <div className={styles.banner} data-reveal>
           <div>
-            <h3>Start with a conversation about where your business is today.</h3>
+            <h3>Start with where your business is today.</h3>
             <p>We&apos;ll help you identify the most practical next step.</p>
           </div>
           <Link href="/contact" className="btn btnNavy">

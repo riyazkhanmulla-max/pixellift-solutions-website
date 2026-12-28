@@ -44,7 +44,7 @@ export default function WhyPixeLift({ showAboutLink = true }: WhyPixeLiftProps) 
           <div className={styles.intro} data-reveal>
             <p className="eyebrow eyebrowLight">Why PixeLift Solutions</p>
             <h2 id="why-title" className={`sectionTitle ${styles.title}`}>
-              We measure technology by how well your business runs.
+              Technology measured by how your business runs.
             </h2>
             <p className={`sectionLead leadLight ${styles.lead}`}>
               Plenty of partners can build software. Fewer take the time to understand how your business
