@@ -1,0 +1,8 @@
+node_modules
+.next
+.next_backup_case_issue
+.git
+.env
+.env.local
+.env.production
+*.log
