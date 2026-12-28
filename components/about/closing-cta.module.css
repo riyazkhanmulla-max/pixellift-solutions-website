@@ -1,0 +1,70 @@
+.band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 85% at 50% 50%, rgba(11, 20, 38, 0.6), transparent 78%),
+    linear-gradient(
+      180deg,
+      rgba(11, 20, 38, 0.82) 0%,
+      rgba(11, 20, 38, 0.68) 50%,
+      rgba(11, 20, 38, 0.86) 100%
+    );
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(88px, 11vw, 150px);
+  text-align: center;
+}
+
+.title {
+  max-width: 17em;
+  margin-top: 20px;
+  font-size: clamp(2.2rem, 4.8vw, 4.05rem);
+  line-height: 1.06;
+  letter-spacing: -0.016em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.dot {
+  color: var(--cyan);
+}
+
+.text {
+  max-width: 36em;
+  margin-top: 20px;
+  font-size: clamp(1.02rem, 1.25vw, 1.16rem);
+  line-height: 1.7;
+  color: var(--on-navy);
+  text-wrap: pretty;
+}
+
+.actions {
+  margin-top: clamp(28px, 3.4vw, 40px);
+}

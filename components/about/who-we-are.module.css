@@ -1,0 +1,114 @@
+.section {
+  background: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(40px, 6.5vw, 104px);
+  align-items: center;
+}
+
+.copy {
+  max-width: 620px;
+}
+
+.title {
+  max-width: 14em;
+}
+
+.accent {
+  color: var(--cyan-ink);
+}
+
+.lead {
+  margin-top: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(1.08rem, 1.3vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+
+.text {
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.actions {
+  margin-top: 30px;
+}
+
+.figure {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+}
+
+.frameWrap {
+  position: relative;
+}
+
+.frameWrap::before {
+  content: "";
+  position: absolute;
+  inset: 24px -22px -22px 24px;
+  border: 1px solid var(--grey-line-strong);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--navy);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.captionMark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .copy {
+    max-width: 640px;
+  }
+
+  .figure {
+    justify-self: start;
+    max-width: 560px;
+  }
+
+  .frameWrap::before {
+    inset: 18px -16px -16px 18px;
+  }
+}
