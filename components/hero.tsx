@@ -57,7 +57,7 @@ export default function Hero() {
           </p>
 
           <div className={`${styles.actions} ${styles.anim}`} style={delay(260)}>
-            <Link href="/#contact" className="btn btnCyan">
+            <Link href="/contact" className="btn btnCyan">
               Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
             </Link>
             <Link href="/#solutions" className="btn btnOutline">

@@ -1,4 +1,5 @@
-import { Check, Cog, Compass, TrendingUp, UserCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Cog, Compass, TrendingUp, UserCheck } from "lucide-react";
 import styles from "./why-pixellift.module.css";
 
 const principles = [
@@ -31,7 +32,11 @@ const improvements = [
   "Clearer visibility"
 ];
 
-export default function WhyPixelLift() {
+type WhyPixelLiftProps = {
+  showAboutLink?: boolean;
+};
+
+export default function WhyPixelLift({ showAboutLink = true }: WhyPixelLiftProps) {
   return (
     <section id="about" className={`section ${styles.why} darkSurface`} aria-labelledby="why-title">
       <div className={`container ${styles.container}`}>
@@ -46,6 +51,11 @@ export default function WhyPixelLift() {
               wins work, serves customers and makes decisions. That understanding is where every PixelLift
               engagement starts—and why our solutions get used.
             </p>
+            {showAboutLink && (
+              <Link href="/about" className={`textLink textLinkLight ${styles.more}`}>
+                More about PixelLift <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+              </Link>
+            )}
           </div>
 
           <ul className={styles.grid}>

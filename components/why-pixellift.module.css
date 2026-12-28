@@ -4,6 +4,10 @@
   color: var(--white);
 }
 
+.more {
+  margin-top: 24px;
+}
+
 .container {
   position: relative;
 }

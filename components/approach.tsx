@@ -57,7 +57,7 @@ export default function Approach() {
             <h3>Start with a conversation about where your business is today.</h3>
             <p>We&apos;ll help you identify the most practical next step.</p>
           </div>
-          <Link href="/#contact" className="btn btnNavy">
+          <Link href="/contact" className="btn btnNavy">
             Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>
         </div>

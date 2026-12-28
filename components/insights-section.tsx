@@ -4,25 +4,40 @@ import { ArrowRight } from "lucide-react";
 import { formatInsightDate, insights } from "@/lib/insights";
 import styles from "./insights-section.module.css";
 
-export default function InsightsSection() {
+type InsightsSectionProps = {
+  showHeader?: boolean;
+};
+
+export default function InsightsSection({ showHeader = true }: InsightsSectionProps) {
   const featured = insights.find((article) => article.featured) ?? insights[0];
   const others = insights.filter((article) => article.slug !== featured.slug);
 
   return (
     <section id="insights" className={`section ${styles.insights}`} aria-labelledby="insights-title">
       <div className="container">
-        <div className={styles.head} data-reveal>
-          <div>
-            <p className="eyebrow">Insights</p>
-            <h2 id="insights-title" className="sectionTitle">
-              Perspectives for leaders making technology decisions.
-            </h2>
+        {showHeader ? (
+          <div className={styles.head} data-reveal>
+            <div>
+              <p className="eyebrow">Insights</p>
+              <h2 id="insights-title" className="sectionTitle">
+                Perspectives for leaders making technology decisions.
+              </h2>
+            </div>
+            <div className={styles.headSide}>
+              <p className={`sectionLead ${styles.lead}`}>
+                Practical thinking on AI, automation and digital transformation—written for leaders who
+                want results, not buzzwords.
+              </p>
+              <Link href="/insights" className={`textLink ${styles.allLink}`}>
+                View all insights <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <p className={`sectionLead ${styles.lead}`}>
-            Practical thinking on AI, automation and digital transformation—written for leaders who want
-            results, not buzzwords.
-          </p>
-        </div>
+        ) : (
+          <h2 id="insights-title" className="srOnly">
+            Insights
+          </h2>
+        )}
 
         <div className={styles.grid}>
           <article className={`${styles.card} ${styles.featured}`} data-reveal>

@@ -5,18 +5,18 @@ import { contactEmail, getWhatsAppUrl } from "@/lib/site";
 import styles from "./site-footer.module.css";
 
 const companyLinks = [
-  { href: "/#home", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#customers", label: "Customers & partners" },
-  { href: "/#approach", label: "Our approach" },
-  { href: "/#insights", label: "Insights" },
-  { href: "/#contact", label: "Contact" }
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/customers", label: "Customers & partners" },
+  { href: "/about#approach", label: "Our approach" },
+  { href: "/insights", label: "Insights" },
+  { href: "/contact", label: "Contact" }
 ];
 
 const serviceLinks = [
-  { href: "/#ai-automation", label: "AI & Business Automation" },
-  { href: "/#enterprise-technology", label: "Digital & Enterprise Technology" },
-  { href: "/#digital-marketing", label: "Digital Marketing & Business Growth" }
+  { href: "/services#ai-automation", label: "AI & Business Automation" },
+  { href: "/services#enterprise-technology", label: "Digital & Enterprise Technology" },
+  { href: "/services#digital-marketing", label: "Digital Marketing & Business Growth" }
 ];
 
 const industryLinks = [
@@ -35,7 +35,7 @@ export default function SiteFooter() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Logo href="/#home" />
+            <Logo href="/" />
             <p className={styles.positioning}>
               AI-powered business transformation and technology consulting for growing businesses and
               enterprise teams across India, UAE and the Middle East.
@@ -70,7 +70,7 @@ export default function SiteFooter() {
             <ul>
               {industryLinks.map((label) => (
                 <li key={label}>
-                  <Link href="/#industries">{label}</Link>
+                  <Link href="/industries">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -94,7 +94,7 @@ export default function SiteFooter() {
                 </li>
               )}
               <li>
-                <Link href="/#contact" className={styles.contactCta}>
+                <Link href="/contact" className={styles.contactCta}>
                   Start a conversation
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
@@ -106,7 +106,7 @@ export default function SiteFooter() {
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} PixelLift Solutions. All rights reserved.</span>
           <span>India · UAE · Middle East</span>
-          <Link href="/#home" className={styles.toTop}>
+          <Link href="#top" className={styles.toTop}>
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </Link>
         </div>

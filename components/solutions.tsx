@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   Bot,
   ChartNoAxesCombined,
@@ -66,7 +67,11 @@ const solutions = [
   }
 ];
 
-export default function Solutions() {
+type SolutionsProps = {
+  showServicesLink?: boolean;
+};
+
+export default function Solutions({ showServicesLink = true }: SolutionsProps) {
   return (
     <section id="solutions" className={`section ${styles.solutions}`} aria-labelledby="solutions-title">
       <div className="container">
@@ -117,7 +122,7 @@ export default function Solutions() {
                 </p>
               )}
 
-              <Link href="/#contact" className={styles.cardLink}>
+              <Link href="/contact" className={styles.cardLink}>
                 {cta}
                 <span className={styles.linkArrow} aria-hidden="true">
                   <ArrowUpRight size={17} />
@@ -126,6 +131,12 @@ export default function Solutions() {
             </article>
           ))}
         </div>
+
+        {showServicesLink && (
+          <Link href="/services" className={`textLink ${styles.more}`}>
+            Explore our services in detail <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );

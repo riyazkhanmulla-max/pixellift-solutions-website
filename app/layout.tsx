@@ -102,8 +102,12 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>
-      <body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${instrumentSans.variable} ${instrumentSerif.variable}`}
+    >
+      <body id="top">
         <a className="skipLink" href="#main-content">
           Skip to main content
         </a>

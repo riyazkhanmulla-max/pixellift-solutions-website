@@ -119,7 +119,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
         <article>
           <header className={`${styles.hero} darkSurface`}>
             <div className={`container ${styles.heroInner}`}>
-              <Link href="/#insights" className={styles.back}>
+              <Link href="/insights" className={styles.back}>
                 <ArrowLeft size={16} aria-hidden="true" /> All insights
               </Link>
               <div className={styles.meta}>
@@ -172,7 +172,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
                     Want to explore what this could look like in your business?
                   </h2>
                 </div>
-                <Link href="/#contact" className="btn btnCyan">
+                <Link href="/contact" className="btn btnCyan">
                   Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
                 </Link>
               </div>

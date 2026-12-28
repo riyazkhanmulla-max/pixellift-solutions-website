@@ -14,10 +14,18 @@
   flex: 1 1 460px;
 }
 
-.lead {
+.headSide {
   flex: 1 1 320px;
   max-width: 34em;
+}
+
+.lead {
+  max-width: 34em;
   margin-top: 0;
+}
+
+.allLink {
+  margin-top: 16px;
 }
 
 .grid {

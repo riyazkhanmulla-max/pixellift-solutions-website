@@ -80,23 +80,33 @@ function OrganisationRow({ name, sector, description, href }: Organisation) {
   );
 }
 
-export default function CustomersPartners() {
+type CustomersPartnersProps = {
+  showHeader?: boolean;
+};
+
+export default function CustomersPartners({ showHeader = true }: CustomersPartnersProps) {
   return (
     <section id="customers" className={`section ${styles.clients}`} aria-labelledby="customers-title">
       <div className="container">
-        <div className={styles.head} data-reveal>
-          <div>
-            <p className="eyebrow">Customers &amp; partners</p>
-            <h2 id="customers-title" className="sectionTitle">
-              Good work depends on who you work with.
-            </h2>
+        {showHeader ? (
+          <div className={styles.head} data-reveal>
+            <div>
+              <p className="eyebrow">Customers &amp; partners</p>
+              <h2 id="customers-title" className="sectionTitle">
+                Good work depends on who you work with.
+              </h2>
+            </div>
+            <p className="sectionLead">
+              An NGO, a long-established outdoor media firm and a group of technology specialists.
+              Different sectors, different briefs — and the same expectation of us: understand the
+              business first, then recommend what fits.
+            </p>
           </div>
-          <p className="sectionLead">
-            An NGO, a long-established outdoor media firm and a group of technology specialists.
-            Different sectors, different briefs — and the same expectation of us: understand the
-            business first, then recommend what fits.
-          </p>
-        </div>
+        ) : (
+          <h2 id="customers-title" className="srOnly">
+            Customers and partners
+          </h2>
+        )}
 
         <div className={styles.groups}>
           <div className={styles.group} data-reveal>

@@ -65,7 +65,7 @@ export default function Workflow() {
               This is how a connected operation moves a customer from interest to outcome—without the
               usual handoffs.
             </p>
-            <Link href="/#contact" className={`textLink textLinkLight ${styles.headLink}`}>
+            <Link href="/contact" className={`textLink textLinkLight ${styles.headLink}`}>
               Map your workflow with us <ArrowUpRight size={16} className="btnIcon" aria-hidden="true" />
             </Link>
           </div>

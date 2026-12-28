@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FocusEvent, MouseEvent } from "react";
 import {
@@ -18,19 +19,19 @@ import styles from "./site-header.module.css";
 
 const serviceLinks = [
   {
-    href: "/#ai-automation",
+    href: "/services#ai-automation",
     title: "AI & Business Automation",
     description: "Assistants, WhatsApp and workflows that remove repetitive work.",
     icon: Bot
   },
   {
-    href: "/#enterprise-technology",
+    href: "/services#enterprise-technology",
     title: "Digital & Enterprise Technology",
     description: "Applications, integration and modernisation built to scale.",
     icon: Layers3
   },
   {
-    href: "/#digital-marketing",
+    href: "/services#digital-marketing",
     title: "Digital Marketing & Business Growth",
     description: "SEO, campaigns and lead generation with our marketing partner.",
     icon: ChartNoAxesCombined
@@ -38,6 +39,7 @@ const serviceLinks = [
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -152,6 +154,11 @@ export default function SiteHeader() {
   const mobileLinkClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) =>
     handleMobileLink(event, href);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  const navLinkClass = (href: string) => `${styles.navLink} ${isActive(href) ? styles.navLinkActive : ""}`;
+
   const onServicesBlur = (event: FocusEvent<HTMLLIElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeServices();
   };
@@ -164,12 +171,16 @@ export default function SiteHeader() {
         <nav className={styles.desktopNav} aria-label="Primary navigation">
           <ul className={styles.navList}>
             <li>
-              <Link className={styles.navLink} href="/#home">
+              <Link className={navLinkClass("/")} href="/" aria-current={isActive("/") ? "page" : undefined}>
                 Home
               </Link>
             </li>
             <li>
-              <Link className={styles.navLink} href="/#about">
+              <Link
+                className={navLinkClass("/about")}
+                href="/about"
+                aria-current={isActive("/about") ? "page" : undefined}
+              >
                 About
               </Link>
             </li>
@@ -187,7 +198,7 @@ export default function SiteHeader() {
               <button
                 ref={servicesButtonRef}
                 type="button"
-                className={`${styles.navLink} ${styles.servicesTrigger}`}
+                className={`${navLinkClass("/services")} ${styles.servicesTrigger}`}
                 aria-expanded={servicesOpen}
                 aria-controls="services-menu"
                 aria-haspopup="true"
@@ -229,26 +240,40 @@ export default function SiteHeader() {
                     ))}
                   </ul>
                   <div className={styles.dropdownFooter}>
-                    <span className={styles.dropdownHint}>Not sure where to start?</span>
-                    <Link href="/#contact" className={styles.dropdownCta} onClick={closeServices}>
-                      Discuss your business needs <ArrowRight size={14} aria-hidden="true" />
+                    <Link href="/services" className={styles.dropdownCta} onClick={closeServices}>
+                      All services <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    <Link href="/contact" className={styles.dropdownCta} onClick={closeServices}>
+                      Talk to us <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               )}
             </li>
             <li>
-              <Link className={styles.navLink} href="/#industries">
+              <Link
+                className={navLinkClass("/industries")}
+                href="/industries"
+                aria-current={isActive("/industries") ? "page" : undefined}
+              >
                 Industries
               </Link>
             </li>
             <li>
-              <Link className={styles.navLink} href="/#insights">
+              <Link
+                className={navLinkClass("/insights")}
+                href="/insights"
+                aria-current={isActive("/insights") ? "page" : undefined}
+              >
                 Insights
               </Link>
             </li>
             <li>
-              <Link className={styles.navLink} href="/#contact">
+              <Link
+                className={navLinkClass("/contact")}
+                href="/contact"
+                aria-current={isActive("/contact") ? "page" : undefined}
+              >
                 Contact
               </Link>
             </li>
@@ -256,7 +281,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/#contact" className={`btn btnCyan ${styles.headerCta}`}>
+          <Link href="/contact" className={`btn btnCyan ${styles.headerCta}`}>
             Discuss your business needs
             <ArrowUpRight size={16} className="btnIcon" aria-hidden="true" />
           </Link>
@@ -278,12 +303,22 @@ export default function SiteHeader() {
           <nav aria-label="Mobile navigation">
             <ul className={styles.mobileList}>
               <li>
-                <Link className={styles.mobileLink} href="/#home" onClick={mobileLinkClick("/#home")}>
+                <Link
+                  className={styles.mobileLink}
+                  href="/"
+                  aria-current={isActive("/") ? "page" : undefined}
+                  onClick={mobileLinkClick("/")}
+                >
                   Home
                 </Link>
               </li>
               <li>
-                <Link className={styles.mobileLink} href="/#about" onClick={mobileLinkClick("/#about")}>
+                <Link
+                  className={styles.mobileLink}
+                  href="/about"
+                  aria-current={isActive("/about") ? "page" : undefined}
+                  onClick={mobileLinkClick("/about")}
+                >
                   About
                 </Link>
               </li>
@@ -305,8 +340,8 @@ export default function SiteHeader() {
                 {mobileServicesOpen && (
                   <ul id="mobile-services" className={styles.mobileSubList}>
                     <li>
-                      <Link href="/#solutions" onClick={mobileLinkClick("/#solutions")}>
-                        All solutions
+                      <Link href="/services" onClick={mobileLinkClick("/services")}>
+                        All services
                       </Link>
                     </li>
                     {serviceLinks.map(({ href, title }) => (
@@ -320,26 +355,51 @@ export default function SiteHeader() {
                 )}
               </li>
               <li>
-                <Link className={styles.mobileLink} href="/#industries" onClick={mobileLinkClick("/#industries")}>
+                <Link
+                  className={styles.mobileLink}
+                  href="/industries"
+                  aria-current={isActive("/industries") ? "page" : undefined}
+                  onClick={mobileLinkClick("/industries")}
+                >
                   Industries
                 </Link>
               </li>
               <li>
-                <Link className={styles.mobileLink} href="/#insights" onClick={mobileLinkClick("/#insights")}>
+                <Link
+                  className={styles.mobileLink}
+                  href="/customers"
+                  aria-current={isActive("/customers") ? "page" : undefined}
+                  onClick={mobileLinkClick("/customers")}
+                >
+                  Customers &amp; partners
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={styles.mobileLink}
+                  href="/insights"
+                  aria-current={isActive("/insights") ? "page" : undefined}
+                  onClick={mobileLinkClick("/insights")}
+                >
                   Insights
                 </Link>
               </li>
               <li>
-                <Link className={styles.mobileLink} href="/#contact" onClick={mobileLinkClick("/#contact")}>
+                <Link
+                  className={styles.mobileLink}
+                  href="/contact"
+                  aria-current={isActive("/contact") ? "page" : undefined}
+                  onClick={mobileLinkClick("/contact")}
+                >
                   Contact
                 </Link>
               </li>
             </ul>
           </nav>
           <Link
-            href="/#contact"
+            href="/contact"
             className={`btn btnCyan ${styles.mobileCta}`}
-            onClick={mobileLinkClick("/#contact")}
+            onClick={mobileLinkClick("/contact")}
           >
             Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>

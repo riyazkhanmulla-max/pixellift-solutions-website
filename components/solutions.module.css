@@ -2,6 +2,10 @@
   background: var(--grey);
 }
 
+.more {
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;

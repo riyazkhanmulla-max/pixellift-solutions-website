@@ -82,7 +82,11 @@ const industries = [
   }
 ];
 
-export default function Industries() {
+type IndustriesProps = {
+  showIndustriesLink?: boolean;
+};
+
+export default function Industries({ showIndustriesLink = true }: IndustriesProps) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -186,7 +190,7 @@ export default function Industries() {
                     </ul>
                   </div>
 
-                  <Link href="/#contact" className={styles.panelLink}>
+                  <Link href="/contact" className={styles.panelLink}>
                     Discuss your requirements <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
@@ -194,6 +198,12 @@ export default function Industries() {
             })}
           </div>
         </div>
+
+        {showIndustriesLink && (
+          <Link href="/industries" className={`textLink ${styles.more}`}>
+            Explore industry solutions <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );
