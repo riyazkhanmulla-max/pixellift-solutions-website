@@ -1,0 +1,134 @@
+.approach {
+  background: var(--grey);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.head > div {
+  flex: 1 1 460px;
+}
+
+.head > p {
+  flex: 1 1 320px;
+  max-width: 34em;
+  margin-top: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: clamp(44px, 5vw, 68px);
+}
+
+.step {
+  padding-top: 26px;
+  border-top: 1px solid var(--grey-line);
+}
+
+.number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.016em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan-ink);
+}
+
+.step h3 {
+  margin-top: 22px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+  color: var(--navy);
+}
+
+.step p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--body);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: clamp(32px, 4vw, 44px);
+  max-width: 52em;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cyan-ink);
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: clamp(52px, 6vw, 84px);
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--cyan);
+  border-radius: var(--radius-lg);
+  color: var(--navy);
+}
+
+.banner > div {
+  flex: 1 1 420px;
+}
+
+.banner h3 {
+  max-width: 22em;
+  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.011em;
+  color: var(--navy);
+}
+
+.banner p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(16, 27, 50, 0.78);
+}
+
+.banner :focus-visible {
+  outline-color: var(--navy);
+}
+
+@media (min-width: 680px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 32px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 26px;
+  }
+}
+
+@media (max-width: 679px) {
+  .step {
+    padding-top: 22px;
+  }
+}

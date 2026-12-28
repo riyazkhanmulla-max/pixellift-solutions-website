@@ -1,39 +1,123 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { ogImage, siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap"
+});
+
+const siteDescription =
+  "PixeLift Solutions is an independent technology consulting initiative helping businesses across India, UAE and the Middle East transform operations, improve customer experiences and grow through AI, custom software and business intelligence.";
+
+const defaultOgImage = ogImage();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://example.com"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "PixelLift Solutions | AI-Powered Business Transformation",
-    template: "%s | PixelLift Solutions"
+    default: "PixeLift Solutions | Make Your Business Smarter. Faster. Better.",
+    template: "%s | PixeLift Solutions"
   },
-  description:
-    "PixelLift Solutions helps businesses transform operations, automate workflows and accelerate growth through AI-powered solutions and intelligent technology.",
+  description: siteDescription,
+  applicationName: "PixeLift Solutions",
   keywords: [
     "AI business automation",
-    "AI consulting",
+    "technology consulting",
     "business transformation",
-    "WhatsApp AI assistant",
+    "WhatsApp automation",
+    "custom software development",
     "enterprise technology consulting",
     "digital transformation",
+    "Power BI dashboards",
+    "ITSM solutions",
+    "system integration",
+    "restaurant POS software",
+    "outdoor advertising SaaS",
     "India",
-    "UAE"
+    "UAE",
+    "Middle East"
   ],
+  authors: [{ name: "PixeLift Solutions", url: siteUrl }],
+  creator: "PixeLift Solutions",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "PixelLift Solutions | Technology That Moves Business Forward",
+    title: "PixeLift Solutions | Technology That Moves Business Forward.",
     description:
-      "AI-powered business transformation and technology consulting for SMEs and enterprises.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
-    siteName: "PixelLift Solutions",
-    type: "website"
+      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East.",
+    url: "/",
+    siteName: "PixeLift Solutions",
+    type: "website",
+    locale: "en_US",
+    images: [defaultOgImage]
   },
-  robots: { index: true, follow: true }
+  twitter: {
+    card: "summary_large_image",
+    title: "PixeLift Solutions | Technology That Moves Business Forward.",
+    description:
+      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East.",
+    images: [defaultOgImage]
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true }
+  }
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#101B32",
+  colorScheme: "light"
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "PixeLift Solutions",
+  url: siteUrl,
+  description: siteDescription,
+  slogan: "Technology That Moves Business Forward.",
+  areaServed: [
+    { "@type": "Country", name: "India" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Place", name: "Middle East" }
+  ],
+  knowsAbout: [
+    "AI business automation",
+    "WhatsApp business automation",
+    "Customer support automation",
+    "Business intelligence and Power BI dashboards",
+    "Digital transformation consulting",
+    "Custom web and mobile applications",
+    "SaaS product development",
+    "System integration",
+    "Application modernisation",
+    "IT Service Management",
+    "Digital growth strategy"
+  ],
+  ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { email: process.env.NEXT_PUBLIC_CONTACT_EMAIL } : {})
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={inter.variable}
+    >
+      <body id="top">
+        <a className="skipLink" href="#main-content">
+          Skip to main content
+        </a>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
+      </body>
     </html>
   );
 }

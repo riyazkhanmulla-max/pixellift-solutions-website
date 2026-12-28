@@ -1,0 +1,964 @@
+.figure {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  padding: clamp(20px, 4vw, 56px);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(55% 75% at 12% 0%, rgba(57, 201, 229, 0.14), transparent 62%),
+    var(--navy-deep);
+  overflow: hidden;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, black, transparent);
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  max-width: 58em;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.caption svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cyan-ink);
+}
+
+/* Shared panel/UI primitives ------------------------------------------- */
+
+.window {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 940px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 34px 90px rgba(4, 10, 22, 0.5);
+  overflow: hidden;
+  color: var(--navy);
+}
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--navy-inset);
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.windowTitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-navy-muted);
+}
+
+.panelTag {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--grey);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+
+/* Restaurant POS -------------------------------------------------------- */
+
+.pos {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 34px 90px rgba(4, 10, 22, 0.5);
+  overflow: hidden;
+  color: var(--navy);
+}
+
+.posTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.posBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.posBrand svg {
+  color: var(--cyan);
+}
+
+.posMeta {
+  font-size: 11.5px;
+  color: var(--on-navy);
+}
+
+.posBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 238px;
+}
+
+.posMenu {
+  padding: 16px;
+}
+
+.posTabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.posTabs span {
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+
+.posTabActive {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--grey-line);
+  border-radius: 7px;
+  background: var(--grey);
+}
+
+.menuItem div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.menuItem strong {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+}
+
+.menuItem span {
+  font-size: 10.5px;
+  color: var(--body);
+}
+
+.menuAdd {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--cyan-wash);
+  color: var(--cyan-ink) !important;
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-left: 1px solid var(--grey-line);
+  background: var(--grey);
+}
+
+.ticketHead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--grey-line);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ticketHead span:last-child {
+  color: var(--cyan-ink);
+}
+
+.ticketList {
+  display: grid;
+  gap: 8px;
+  padding: 11px 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ticketList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticketList em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--cyan-ink);
+}
+
+.ticketList strong {
+  font-weight: 600;
+}
+
+.ticketTotals {
+  display: grid;
+  gap: 4px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--grey-line-strong);
+  font-size: 10.5px;
+  color: var(--body);
+}
+
+.ticketTotals span,
+.ticketTotal {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticketTotals b {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.ticketTotal {
+  align-items: baseline;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ticketTotal strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ticketButton {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--cyan);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--navy);
+}
+
+/* Outdoor advertising SaaS --------------------------------------------- */
+
+.appShell {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  min-height: 340px;
+}
+
+.sidebar {
+  padding: 14px 10px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.sidebarTitle {
+  display: block;
+  padding: 0 8px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-navy-muted);
+}
+
+.sidebar ul {
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar li {
+  padding: 8px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--on-navy);
+}
+
+.sidebarActive {
+  background: rgba(57, 201, 229, 0.16);
+  color: var(--cyan) !important;
+  font-weight: 600;
+}
+
+.appMain {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--grey);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kpi {
+  display: grid;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--grey-line);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.kpi span {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: var(--body);
+}
+
+.kpi strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.008em;
+  color: var(--navy);
+}
+
+.appCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.panel {
+  padding: 10px;
+  border: 1px solid var(--grey-line);
+  border-radius: 7px;
+  background: var(--white);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.day {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.dayTrack {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  padding: 3px;
+  border-radius: 5px;
+  background: var(--grey);
+}
+
+.dayTrack i {
+  display: block;
+  width: 100%;
+  max-width: 14px;
+  border-radius: 3px;
+}
+
+.barBooked {
+  background: var(--navy);
+}
+
+.barRenewal {
+  background: var(--cyan);
+}
+
+.barAvailable {
+  background: rgba(57, 201, 229, 0.32);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 9px;
+  font-size: 9px;
+  color: var(--body);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.dotBooked {
+  background: var(--navy);
+}
+
+.dotRenewal {
+  background: var(--cyan);
+}
+
+.dotAvailable {
+  background: rgba(57, 201, 229, 0.32);
+}
+
+.inventory {
+  display: grid;
+  gap: 7px;
+}
+
+.inventory li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--grey-line);
+  border-radius: 6px;
+}
+
+.inventory li div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inventory strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.inventory span {
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: var(--body);
+}
+
+.inventory em {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pillAvailable {
+  background: var(--cyan-wash);
+  color: var(--cyan-ink);
+}
+
+.pillBooked {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.pillRenewal {
+  background: rgba(57, 201, 229, 0.24);
+  color: var(--navy);
+}
+
+/* Loan facilitation ---------------------------------------------------- */
+
+.loanShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 186px;
+  min-height: 340px;
+}
+
+.loanMain {
+  padding: 14px;
+  background: var(--white);
+}
+
+.loanHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--navy);
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 7px;
+  background: var(--grey);
+}
+
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 2px 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--body);
+}
+
+.columnHead em {
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--white);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.dealCard {
+  display: grid;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid var(--grey-line);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.dealRef {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cyan-ink);
+}
+
+.dealCard strong {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+}
+
+.dealAmount {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.dealNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: var(--body);
+}
+
+.dealNote svg {
+  flex: none;
+  color: var(--body);
+}
+
+.checklist {
+  padding: 14px;
+  border-left: 1px solid var(--grey-line);
+  background: var(--grey);
+}
+
+.checklist h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.checklist ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.checklist svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.checkDone {
+  color: var(--navy);
+}
+
+.checkDone svg {
+  color: var(--cyan-ink);
+}
+
+.checkPending {
+  color: var(--body);
+}
+
+.checkPending svg {
+  color: var(--muted);
+}
+
+.checklistFoot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--grey-line);
+  font-size: 9.5px;
+  color: var(--body);
+}
+
+.checklistFoot i {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--grey-line);
+  overflow: hidden;
+}
+
+.checklistFoot b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--cyan);
+}
+
+/* HisabBook mobile ----------------------------------------------------- */
+
+.phone {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 270px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 34px;
+  background: #0a1222;
+  box-shadow: 0 34px 90px rgba(4, 10, 22, 0.55);
+}
+
+.phoneScreen {
+  display: grid;
+  gap: 8px;
+  padding: 14px 11px 9px;
+  border-radius: 26px;
+  background: var(--grey);
+  color: var(--navy);
+  overflow: hidden;
+}
+
+.phoneTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.phoneAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--navy-soft));
+}
+
+.balanceCard {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.balanceCard small {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--on-navy-muted);
+}
+
+.balanceCard strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.008em;
+}
+
+.balanceSplit {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 8.5px;
+  color: var(--on-navy);
+}
+
+.balanceSplit span:first-child {
+  color: var(--cyan);
+}
+
+.expenseCard,
+.loanCard {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--grey-line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.expenseCard small,
+.loanCard small {
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  color: var(--body);
+}
+
+.expenseCard ul {
+  display: grid;
+  gap: 7px;
+}
+
+.expenseCard li {
+  display: grid;
+  gap: 4px;
+}
+
+.expenseCard li div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+}
+
+.expenseCard li span {
+  color: var(--body);
+}
+
+.expenseCard li strong {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.expenseCard i,
+.loanProgress {
+  display: block;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--grey);
+  overflow: hidden;
+}
+
+.expenseCard i b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--cyan);
+}
+
+.loanCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.loanCardHead div {
+  display: grid;
+  gap: 2px;
+}
+
+.loanCardHead strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.loanCardHead em {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--cyan-wash);
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--cyan-ink);
+}
+
+.loanProgress b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--navy);
+}
+
+.loanFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 8.5px;
+  color: var(--body);
+}
+
+.phoneNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 4px 2px;
+  border-top: 1px solid var(--grey-line);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.phoneNavActive {
+  color: var(--cyan-ink);
+}
+
+/* Responsive ------------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .appShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .loanShell {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist {
+    border-left: 0;
+    border-top: 1px solid var(--grey-line);
+  }
+}
+
+@media (max-width: 640px) {
+  .posBody {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket {
+    border-left: 0;
+    border-top: 1px solid var(--grey-line);
+  }
+
+  .appCols {
+    grid-template-columns: 1fr;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,149 @@
+.clients {
+  background: var(--white);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.head > div {
+  flex: 1 1 460px;
+}
+
+.head > p {
+  flex: 1 1 320px;
+  max-width: 34em;
+  margin-top: 0;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 4vw, 56px) clamp(32px, 5vw, 72px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.groupTitle::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+}
+
+.groupRule {
+  flex: 1;
+  height: 1px;
+  background: var(--grey-line);
+}
+
+.entry {
+  border-bottom: 1px solid var(--grey-line);
+}
+
+.entryLink,
+.entryStatic {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 22px;
+}
+
+.entryLink {
+  transition: color 0.2s ease;
+}
+
+.entryLink:hover .name {
+  color: var(--cyan-ink);
+}
+
+.entryLink:hover .arrow {
+  color: var(--navy);
+  transform: translate(2px, -2px);
+}
+
+.entryLink:focus-visible {
+  outline-offset: -2px;
+}
+
+.body {
+  display: block;
+  min-width: 0;
+}
+
+.sector {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan-ink);
+}
+
+.name {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  color: var(--navy);
+  transition: color 0.2s ease;
+}
+
+.description {
+  margin-top: 8px;
+  max-width: 36em;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--grey-line);
+  color: var(--cyan-ink);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+@media (min-width: 900px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

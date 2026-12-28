@@ -7,6 +7,7 @@ type ContactPayload = {
   email?: string;
   company?: string;
   phone?: string;
+  industry?: string;
   service?: string;
   details?: string;
   website?: string;
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
     const email = clean(body.email, 180);
     const company = clean(body.company, 150);
     const phone = clean(body.phone, 40);
+    const industry = clean(body.industry, 120);
     const service = clean(body.service, 120);
     const details = clean(body.details, 4000);
 
@@ -57,12 +59,13 @@ export async function POST(request: Request) {
         reply_to: email,
         subject: `Website enquiry: ${service} – ${name}`,
         text: [
-          "New enquiry from the PixelLift Solutions website",
+          "New enquiry from the PixeLift Solutions website",
           "",
           `Name: ${name}`,
           `Email: ${email}`,
           `Company: ${company || "Not provided"}`,
           `Phone: ${phone || "Not provided"}`,
+          `Industry: ${industry || "Not provided"}`,
           `Service: ${service}`,
           "",
           "Requirement:",

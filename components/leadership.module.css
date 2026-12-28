@@ -1,0 +1,236 @@
+.leadership {
+  background: var(--grey);
+}
+
+.head {
+  display: grid;
+  gap: 20px;
+}
+
+.headGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: start;
+}
+
+.title {
+  margin-top: 0;
+  max-width: 14em;
+}
+
+.intro {
+  display: grid;
+  gap: 16px;
+  max-width: 35em;
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.72;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.focusList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px 24px;
+}
+
+.focusList li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.focusList li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+}
+
+.intro .principle {
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-line-strong);
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 44px;
+  margin-top: clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--grey-line);
+  border-bottom: 1px solid var(--grey-line);
+}
+
+.experience li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--grey-line);
+}
+
+.experience li:last-child {
+  border-bottom: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(57, 201, 229, 0.24);
+  border-radius: 8px;
+  background: rgba(57, 201, 229, 0.1);
+  color: var(--cyan-ink);
+}
+
+.experience h3 {
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+  color: var(--navy);
+}
+
+.experience p {
+  margin-top: 7px;
+  max-width: 26em;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px 56px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(26px, 3.6vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.partnersIntro h3 {
+  margin-top: 16px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.011em;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.partnersIntro p:last-child {
+  margin-top: 14px;
+  max-width: 34em;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--on-navy);
+  text-wrap: pretty;
+}
+
+.responsibilities {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.responsibilities article {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.responsibilities h4 {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.004em;
+  color: var(--cyan);
+}
+
+.responsibilities h4 svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.responsibilities ul {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.responsibilities li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(244, 246, 250, 0.88);
+}
+
+.responsibilities li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: rgba(57, 201, 229, 0.75);
+}
+
+@media (min-width: 480px) {
+  .focusList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .experience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience li:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .headGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr);
+  }
+
+  .responsibilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .experience {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .partners {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}

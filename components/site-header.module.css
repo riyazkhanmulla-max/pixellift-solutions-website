@@ -1,0 +1,349 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--navy);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(16, 27, 50, 0.92);
+  border-bottom-color: var(--navy-line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-height);
+}
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navLinkActive {
+  color: var(--white);
+  box-shadow: inset 0 -2px 0 var(--cyan);
+}
+
+.servicesItem {
+  position: relative;
+}
+
+.servicesTrigger {
+  cursor: pointer;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 0.22s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: 400px;
+  padding: 8px;
+  transform: translateX(-50%);
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 70px rgba(11, 20, 38, 0.22);
+  color: var(--navy);
+}
+
+.dropdownList {
+  display: grid;
+  gap: 2px;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.18s ease;
+}
+
+.dropdownLink:hover {
+  background: var(--grey);
+}
+
+.dropdownIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--cyan-wash);
+  color: var(--cyan-ink);
+}
+
+.dropdownText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.dropdownTitle {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.004em;
+  color: var(--navy);
+}
+
+.dropdownDescription {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--body);
+}
+
+.dropdownArrow {
+  flex: none;
+  margin-top: 3px;
+  color: var(--cyan-ink);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.dropdownLink:hover .dropdownArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.dropdownFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--grey-line);
+  background: var(--grey);
+  border-radius: 0 0 8px 8px;
+}
+
+.dropdownCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--navy);
+  transition: color 0.18s ease;
+}
+
+.dropdownCta:hover {
+  color: var(--cyan-ink);
+}
+
+.dropdownCta svg {
+  transition: transform 0.18s ease;
+}
+
+.dropdownCta:hover svg {
+  transform: translateX(3px);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerCta {
+  min-height: 42px;
+  padding: 10px 17px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--navy-line-strong);
+  border-radius: 8px;
+  color: var(--white);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.menuButton:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.mobilePanel {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 12px var(--gutter) 32px;
+  overflow-y: auto;
+  background: var(--navy);
+  border-top: 1px solid var(--navy-line);
+}
+
+.mobileList {
+  display: grid;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--navy-line);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--white);
+}
+
+.mobileAccordion {
+  cursor: pointer;
+}
+
+.mobileSubList {
+  display: grid;
+  padding: 8px 0 12px 14px;
+  border-bottom: 1px solid var(--navy-line);
+}
+
+.mobileSubList a {
+  display: block;
+  padding: 11px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--on-navy);
+  transition: color 0.18s ease;
+}
+
+.mobileSubList a:hover {
+  color: var(--cyan);
+}
+
+.mobileCta {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.mobileRegion {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-navy-muted);
+}
+
+@media (min-width: 1080px) and (max-width: 1300px) {
+  .navLink {
+    padding: 9px 9px;
+    font-size: 13.5px;
+  }
+
+  .headerCta {
+    padding: 10px 13px;
+    font-size: 12.5px;
+  }
+}
+
+/* A backdrop filter on the scrolled header would make it the containing block
+   for the fixed-position mobile panel, collapsing the panel into the header. */
+@media (max-width: 1079px) {
+  .header.scrolled {
+    background: var(--navy);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1080px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .desktopNav {
+    display: block;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .mobilePanel {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .headerCta {
+    display: none;
+  }
+}
