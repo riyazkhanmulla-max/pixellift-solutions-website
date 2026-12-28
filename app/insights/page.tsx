@@ -10,7 +10,9 @@ export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description:
     "Practical perspectives on AI, automation and digital transformation for leaders who want results, not buzzwords—from the PixeLift Solutions team.",
-  path: "/insights"
+  path: "/insights",
+  ogTitle: "Perspectives for leaders making technology decisions.",
+  ogEyebrow: "Insights"
 });
 
 export default function InsightsPage() {

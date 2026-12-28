@@ -12,7 +12,9 @@ export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "PixeLift Solutions is an independent technology consulting initiative led by a consultant with approximately 30 years of IT experience. Discover our mission, our engagement approach and how we work across India, UAE and the Middle East.",
-  path: "/about"
+  path: "/about",
+  ogTitle: "Technology that moves business forward.",
+  ogEyebrow: "About PixeLift Solutions"
 });
 
 export default function AboutPage() {

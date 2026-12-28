@@ -7,7 +7,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { formatInsightDate, getInsight, insights } from "@/lib/insights";
 import type { InsightBlock } from "@/lib/insights";
-import { siteUrl } from "@/lib/site";
+import { ogImage, siteUrl } from "@/lib/site";
 import styles from "./article.module.css";
 
 export const dynamicParams = false;
@@ -25,6 +25,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!article) return { title: "Insight not found" };
 
   const path = `/insights/${article.slug}`;
+  const socialImage = ogImage({
+    title: article.title,
+    eyebrow: `Insights · ${article.category}`
+  });
 
   return {
     title: article.title,
@@ -37,20 +41,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       publishedTime: new Date(article.date).toISOString(),
       authors: ["PixeLift Solutions"],
-      images: [
-        {
-          url: article.image.src,
-          width: article.image.width,
-          height: article.image.height,
-          alt: article.image.alt
-        }
-      ]
+      images: [socialImage]
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [article.image.src]
+      images: [socialImage]
     }
   };
 }

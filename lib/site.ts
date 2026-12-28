@@ -2,16 +2,42 @@ import type { Metadata } from "next";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pixeliftsolutions.com").replace(/\/$/, "");
 
+export const companyTagline = "Technology That Moves Business Forward.";
+
+const defaultOgTitle = "Make Your Business Smarter. Faster. Better.";
+const defaultOgEyebrow = "AI-powered business transformation & technology consulting";
+
+export function ogImage({
+  title = defaultOgTitle,
+  eyebrow = defaultOgEyebrow
+}: {
+  title?: string;
+  eyebrow?: string;
+} = {}) {
+  const query = new URLSearchParams({ title, eyebrow }).toString();
+  return {
+    url: `/og?${query}`,
+    width: 1200,
+    height: 630,
+    alt: `${title} | PixeLift Solutions`
+  };
+}
+
 export function pageMetadata({
   title,
   description,
-  path
+  path,
+  ogTitle,
+  ogEyebrow
 }: {
   title: string;
   description: string;
   path: string;
+  ogTitle?: string;
+  ogEyebrow?: string;
 }): Metadata {
   const fullTitle = `${title} | PixeLift Solutions`;
+  const image = ogImage({ title: ogTitle ?? title, eyebrow: ogEyebrow });
 
   return {
     title,
@@ -23,12 +49,14 @@ export function pageMetadata({
       url: path,
       siteName: "PixeLift Solutions",
       type: "website",
-      locale: "en_US"
+      locale: "en_US",
+      images: [image]
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description
+      description,
+      images: [image]
     }
   };
 }
@@ -44,5 +72,3 @@ export function getWhatsAppUrl() {
   const number = getWhatsAppNumber();
   return number ? `https://wa.me/${number}` : null;
 }
-
-export const companyTagline = "Technology That Moves Business Forward.";

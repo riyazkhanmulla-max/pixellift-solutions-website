@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
-import { siteUrl } from "@/lib/site";
+import { ogImage, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -12,6 +12,8 @@ const instrumentSans = Instrument_Sans({
 
 const siteDescription =
   "PixeLift Solutions is an independent technology consulting initiative helping businesses across India, UAE and the Middle East transform operations, improve customer experiences and grow through AI, custom software and business intelligence.";
+
+const defaultOgImage = ogImage();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -48,13 +50,15 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "PixeLift Solutions",
     type: "website",
-    locale: "en_US"
+    locale: "en_US",
+    images: [defaultOgImage]
   },
   twitter: {
     card: "summary_large_image",
     title: "PixeLift Solutions | Technology That Moves Business Forward.",
     description:
-      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East."
+      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East.",
+    images: [defaultOgImage]
   },
   robots: {
     index: true,

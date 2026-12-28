@@ -10,7 +10,9 @@ export const metadata: Metadata = pageMetadata({
   title: "Solutions in Action",
   description:
     "Explore selected software products, application development initiatives and technology solution concepts from PixeLift Solutions—from restaurant POS and outdoor advertising SaaS to loan facilitation and personal finance.",
-  path: "/solutions"
+  path: "/solutions",
+  ogTitle: "Technology Solutions Built Around Real Business Needs.",
+  ogEyebrow: "Solutions in action"
 });
 
 export default function SolutionsInActionPage() {

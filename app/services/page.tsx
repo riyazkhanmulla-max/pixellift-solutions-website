@@ -11,7 +11,9 @@ export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Explore PixeLift Solutions' three service pillars: AI and business automation, digital and enterprise technology, and business intelligence and digital growth delivered with independent implementation partners.",
-  path: "/services"
+  path: "/services",
+  ogTitle: "Technology that earns its place in your business.",
+  ogEyebrow: "Our services"
 });
 
 export default function ServicesPage() {

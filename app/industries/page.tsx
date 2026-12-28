@@ -10,7 +10,9 @@ export const metadata: Metadata = pageMetadata({
   title: "Industries",
   description:
     "Industry-focused AI and technology solutions for distribution and wholesale, retail and e-commerce, healthcare and hygiene, financial and professional services, and enterprise IT operations.",
-  path: "/industries"
+  path: "/industries",
+  ogTitle: "Deep context for the sector you work in.",
+  ogEyebrow: "Industry solutions"
 });
 
 export default function IndustriesPage() {

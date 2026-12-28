@@ -2,6 +2,9 @@
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
+  outputFileTracingIncludes: {
+    "/og": ["./assets/fonts/*.ttf"]
+  },
   async headers() {
     return [
       {

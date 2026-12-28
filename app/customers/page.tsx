@@ -10,7 +10,9 @@ export const metadata: Metadata = pageMetadata({
   title: "Customers & Partners",
   description:
     "Meet the customers and partners who work with PixeLift Solutions—from Pune's Loksewa Social Foundation to Target Advertising and technology specialists across India.",
-  path: "/customers"
+  path: "/customers",
+  ogTitle: "Good work depends on who you work with.",
+  ogEyebrow: "Customers & partners"
 });
 
 export default function CustomersPage() {
