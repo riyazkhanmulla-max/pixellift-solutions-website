@@ -63,13 +63,16 @@
 .experience {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0 44px;
+  column-gap: 44px;
   margin-top: clamp(40px, 5vw, 60px);
   border-top: 1px solid var(--grey-line);
   border-bottom: 1px solid var(--grey-line);
 }
 
 .experience li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   padding: 22px 0;
   border-bottom: 1px solid var(--grey-line);
 }
@@ -143,6 +146,10 @@
 }
 
 .responsibilities article {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: 20px 22px;
   border: 1px solid var(--navy-line);
   border-radius: var(--radius-md);
@@ -201,15 +208,15 @@
   .experience {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .experience li:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 900px) {
   .headGrid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr);
-  }
-
-  .experience {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .responsibilities {
