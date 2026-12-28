@@ -25,7 +25,10 @@
 }
 
 .title {
-  max-width: 13em;
+  max-width: 16em;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
 }
 
 .headSide {

@@ -76,12 +76,10 @@ export default function Solutions({ showServicesLink = true }: SolutionsProps) {
     <section id="solutions" className={`section ${styles.solutions}`} aria-labelledby="solutions-title">
       <div className="container">
         <div className={styles.head} data-reveal>
-          <div>
-            <p className="eyebrow">Our services</p>
-            <h2 id="solutions-title" className="sectionTitle">
-              Three service pillars, built to work together.
-            </h2>
-          </div>
+          <p className="eyebrow eyebrowLarge">Our services</p>
+          <h2 id="solutions-title" className={`sectionTitle ${styles.title}`}>
+            Three service pillars, built to work together.
+          </h2>
           <p className={`sectionLead ${styles.lead}`}>
             Start with the challenge that matters most. Each pillar stands on its own—and they are
             designed to reinforce each other as your needs evolve.
