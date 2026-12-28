@@ -8,7 +8,7 @@ export default function WhoWeAre() {
     <section id="who-we-are" className={`section ${styles.section}`} aria-labelledby="who-we-are-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy} data-reveal>
-          <p className="eyebrow">Who we are</p>
+          <p className="eyebrow eyebrowLarge">Who we are</p>
           <h2 id="who-we-are-title" className={`sectionTitle ${styles.title}`}>
             An <span className={styles.accent}>independent</span> technology consulting initiative.
           </h2>

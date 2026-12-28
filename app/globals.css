@@ -233,6 +233,11 @@ img {
   color: var(--cyan);
 }
 
+.eyebrowLarge {
+  font-size: 13.5px;
+  letter-spacing: 0.15em;
+}
+
 .sectionTitle {
   margin-top: 20px;
   font-size: clamp(2.05rem, 4.2vw, 3.5rem);

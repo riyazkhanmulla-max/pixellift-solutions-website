@@ -62,7 +62,7 @@ export default function Capabilities() {
       <div className="container">
         <div className={styles.head}>
           <div data-reveal>
-            <p className="eyebrow">Our capabilities</p>
+            <p className="eyebrow eyebrowLarge">Our capabilities</p>
             <h2 id="capabilities-title" className={`sectionTitle ${styles.title}`}>
               Three capability areas, built to work together.
             </h2>

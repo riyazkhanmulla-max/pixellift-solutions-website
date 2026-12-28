@@ -35,7 +35,7 @@ export default function ApproachProcess() {
       <div className="container">
         <div className={styles.head}>
           <div data-reveal>
-            <p className="eyebrow">Our approach</p>
+            <p className="eyebrow eyebrowLarge">Our approach</p>
             <h2 id="approach-title" className={`sectionTitle ${styles.title}`}>
               A Practical Approach to <span className={styles.accent}>Technology Transformation.</span>
             </h2>

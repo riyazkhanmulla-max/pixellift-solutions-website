@@ -25,7 +25,7 @@ export default function Purpose() {
       <div className="container">
         <div className={styles.head}>
           <div data-reveal>
-            <p className="eyebrow">Our purpose</p>
+            <p className="eyebrow eyebrowLarge">Our purpose</p>
             <h2 id="purpose-title" className={`sectionTitle ${styles.title}`}>
               Technology Should Create <span className={styles.accent}>Business Value.</span>
             </h2>

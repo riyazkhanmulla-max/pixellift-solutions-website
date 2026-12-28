@@ -28,7 +28,7 @@ export default function SelectedWork() {
       <div className="container">
         <div className={styles.head}>
           <div data-reveal>
-            <p className="eyebrow">Our solutions</p>
+            <p className="eyebrow eyebrowLarge">Our solutions</p>
             <h2 id="selected-work-title" className={`sectionTitle ${styles.title}`}>
               Selected product-development work.
             </h2>

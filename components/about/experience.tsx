@@ -20,7 +20,7 @@ export default function Experience() {
     >
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy} data-reveal>
-          <p className="eyebrow eyebrowLight">Experience and expertise</p>
+          <p className="eyebrow eyebrowLight eyebrowLarge">Experience and expertise</p>
           <h2 id="experience-title" className={`sectionTitle ${styles.title}`}>
             Three decades of IT experience. A
             <span className={styles.accent}>{" "}practical focus.</span>

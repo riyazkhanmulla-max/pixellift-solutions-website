@@ -38,7 +38,7 @@ export default function AboutHero() {
         </nav>
 
         <div className={styles.copy}>
-          <p className="eyebrow eyebrowLight">About PixeLift Solutions</p>
+          <p className="eyebrow eyebrowLight eyebrowLarge">About PixeLift Solutions</p>
           <h1 id="about-hero-title" className={styles.title}>
             Technology That Moves Business Forward<span className={styles.dot}>.</span>
           </h1>
