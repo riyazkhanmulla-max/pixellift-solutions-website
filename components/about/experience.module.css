@@ -21,7 +21,15 @@
 }
 
 .title {
-  max-width: 13.5em;
+  font-size: clamp(1.65rem, 3.8vw, 2.1rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 981px) {
+  .title {
+    max-width: none;
+    font-size: clamp(1.1rem, 1.75vw, 1.375rem);
+  }
 }
 
 .accent {
