@@ -1,0 +1,244 @@
+.insights {
+  background: var(--mist);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+
+.head > p {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+
+.card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(7, 21, 40, 0.04);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.035);
+}
+
+.featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.featuredImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy-900);
+}
+
+.imageBadge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: rgba(5, 15, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.featuredBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--slate);
+}
+
+.meta > * + *::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--slate);
+  opacity: 0.65;
+}
+
+.category {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.featuredTitle {
+  margin-top: 16px;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.titleLink {
+  transition: color 0.2s ease;
+}
+
+.titleLink:hover {
+  color: var(--blue-600);
+}
+
+.featuredExcerpt {
+  margin-top: 14px;
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.readLink {
+  margin-top: auto;
+  padding-top: 24px;
+  align-self: flex-start;
+}
+
+.sideCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.sideImage {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy-900);
+}
+
+.sideBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 28px);
+}
+
+.sideTitle {
+  margin-top: 12px;
+  font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.sideExcerpt {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+.sideLink {
+  margin-top: auto;
+  padding-top: 18px;
+  align-self: flex-start;
+  font-size: 14.5px;
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: end;
+  }
+
+  .head > p {
+    padding-bottom: 6px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 28px;
+  }
+
+  .side {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .sideCard {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+
+  .sideImage {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .sideBody {
+    padding: 24px;
+  }
+
+  .sideTitle {
+    font-size: 1.18rem;
+  }
+
+  .sideExcerpt {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,135 @@
+.footer {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 80px) 24px;
+  background: var(--navy-950);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--white);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px 32px;
+  padding-bottom: clamp(36px, 5vw, 56px);
+}
+
+.brand {
+  max-width: 340px;
+}
+
+.positioning {
+  margin-top: 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(214, 228, 244, 0.7);
+}
+
+.tagline {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cyan-300);
+}
+
+.colTitle {
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.col ul {
+  display: grid;
+  gap: 2px;
+}
+
+.col a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: rgba(226, 238, 250, 0.78);
+  transition: color 0.2s ease;
+}
+
+.col a:hover {
+  color: var(--cyan-300);
+}
+
+.col .contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.contactLink svg {
+  flex: none;
+  color: var(--cyan-400);
+}
+
+.col .contactCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--cyan-300);
+}
+
+.col .contactCta:hover {
+  color: var(--cyan-400);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(168, 186, 209, 0.75);
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate-light);
+  transition: color 0.2s ease;
+}
+
+.toTop:hover {
+  color: var(--white);
+}
+
+@media (min-width: 700px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+}
+
+@media (min-width: 1040px) {
+  .top {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1.3fr) minmax(0, 1.35fr);
+    gap: 32px;
+  }
+
+  .brand {
+    grid-column: auto;
+    max-width: 320px;
+  }
+}

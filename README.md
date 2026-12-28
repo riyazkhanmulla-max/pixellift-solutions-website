@@ -2,15 +2,17 @@
 
 A responsive, AI-first business transformation website built with Next.js, React and TypeScript.
 
-## Included in this first release
+## Included in the current site
 
-- Responsive corporate homepage
+- Premium responsive homepage: hero, business challenges, three solution pillars, connected workflow, interactive industry explorer, why PixelLift, approach, insights and contact
+- Editorial insights section with three in-depth articles served from `/insights/[slug]` (statically generated)
 - AI & Business Automation, Digital & Enterprise Technology, and partner-led Digital Marketing positioning
-- Industry focus and delivery approach sections
-- Contact enquiry form with server-side validation
+- Contact enquiry form with server-side validation (unchanged `/api/contact` route)
 - Optional email delivery through Resend
 - WhatsApp and email contact links configured through environment variables
-- SEO metadata, robots.txt and sitemap
+- SEO metadata, Open Graph/Twitter cards, structured data, robots.txt and sitemap
+- Baseline security headers configured in `next.config.mjs`
+- Design system in `app/globals.css` with Sora + IBM Plex Sans loaded through `next/font`, and CSS Modules per section
 - No CRM or AI enquiry automation is connected yet; the code is structured so these can be added in a later phase.
 
 ## Requirements
