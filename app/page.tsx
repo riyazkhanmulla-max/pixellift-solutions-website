@@ -1,6 +1,7 @@
 import Approach from "@/components/approach";
 import Challenges from "@/components/challenges";
 import ContactSection from "@/components/contact-section";
+import CustomersPartners from "@/components/customers-partners";
 import Hero from "@/components/hero";
 import Industries from "@/components/industries";
 import InsightsSection from "@/components/insights-section";
@@ -21,6 +22,7 @@ export default function Home() {
         <Workflow />
         <Industries />
         <WhyPixelLift />
+        <CustomersPartners />
         <Approach />
         <InsightsSection />
         <ContactSection />

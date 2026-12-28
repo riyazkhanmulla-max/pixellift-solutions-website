@@ -7,6 +7,7 @@ import styles from "./site-footer.module.css";
 const companyLinks = [
   { href: "/#home", label: "Home" },
   { href: "/#about", label: "About" },
+  { href: "/#customers", label: "Customers & partners" },
   { href: "/#approach", label: "Our approach" },
   { href: "/#insights", label: "Insights" },
   { href: "/#contact", label: "Contact" }
