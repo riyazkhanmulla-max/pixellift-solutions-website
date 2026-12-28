@@ -1,27 +1,32 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import styles from "./approach.module.css";
 
 const steps = [
   {
     number: "01",
-    title: "Discover",
-    text: "We listen and observe how work actually flows across your teams, customers and systems—and where it breaks down."
+    title: "Understand",
+    text: "We start by listening—how your business works, where decisions stall and what your customers expect."
   },
   {
     number: "02",
-    title: "Strategize",
-    text: "We prioritise the opportunities with the clearest business value, then agree a practical roadmap and milestones."
+    title: "Assess",
+    text: "We review the systems, processes and data behind the day-to-day to see what is working and what is holding growth back."
   },
   {
     number: "03",
-    title: "Implement",
-    text: "We design, build and integrate in focused stages, keeping your operations running and your team involved."
+    title: "Recommend",
+    text: "We present a clear, practical roadmap that prioritises the opportunities with the strongest business value."
   },
   {
     number: "04",
-    title: "Optimize",
-    text: "We measure what changed, refine what can improve and extend what works as your business evolves."
+    title: "Connect",
+    text: "Where implementation is needed, we introduce suitable independent implementation partners and define clear responsibilities."
+  },
+  {
+    number: "05",
+    title: "Implement",
+    text: "We guide delivery, keep stakeholders aligned and help ensure the solution is adopted, measured and improved."
   }
 ];
 
@@ -31,14 +36,15 @@ export default function Approach() {
       <div className="container">
         <div className={styles.head} data-reveal>
           <div>
-            <p className="eyebrow">Our approach</p>
+            <p className="eyebrow">Our engagement approach</p>
             <h2 id="approach-title" className="sectionTitle">
-              A clear path from first conversation to lasting improvement.
+              A consulting-led path from first conversation to lasting improvement.
             </h2>
           </div>
           <p className="sectionLead">
-            Our process is structured enough to be reliable and flexible enough to fit real operations.
-            You&apos;ll always know what&apos;s happening, why it matters and what comes next.
+            Understand, assess, recommend, connect, implement. Our process is structured enough to be
+            reliable and flexible enough to fit real operations—so you always know what is happening, why
+            it matters and what comes next.
           </p>
         </div>
 
@@ -52,13 +58,20 @@ export default function Approach() {
           ))}
         </ol>
 
+        <p className={styles.note} data-reveal>
+          <Info size={15} aria-hidden="true" />
+          PixelLift leads consulting and coordination across every stage. Where implementation is delivered
+          by independent partners, they remain responsible for their own delivery and contractual
+          obligations with you.
+        </p>
+
         <div className={styles.banner} data-reveal>
           <div>
             <h3>Start with a conversation about where your business is today.</h3>
             <p>We&apos;ll help you identify the most practical next step.</p>
           </div>
           <Link href="/contact" className="btn btnNavy">
-            Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
+            Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>
         </div>
       </div>

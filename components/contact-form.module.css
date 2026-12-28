@@ -55,7 +55,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(70, 82, 104, 0.55);
+  color: rgba(82, 96, 120, 0.6);
 }
 
 .field input:hover,

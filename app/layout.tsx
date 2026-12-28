@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const siteDescription =
-  "PixelLift Solutions is an AI-powered business transformation and technology consultancy helping SMEs and enterprises across India, UAE and the Middle East automate operations, modernise systems and grow with confidence.";
+  "PixelLift Solutions is an independent technology consulting initiative helping businesses across India, UAE and the Middle East transform operations, improve customer experiences and grow through AI, custom software and business intelligence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,13 +31,17 @@ export const metadata: Metadata = {
   applicationName: "PixelLift Solutions",
   keywords: [
     "AI business automation",
-    "AI consulting",
+    "technology consulting",
     "business transformation",
     "WhatsApp automation",
+    "custom software development",
     "enterprise technology consulting",
     "digital transformation",
+    "Power BI dashboards",
     "ITSM solutions",
     "system integration",
+    "restaurant POS software",
+    "outdoor advertising SaaS",
     "India",
     "UAE",
     "Middle East"
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PixelLift Solutions | Technology That Moves Business Forward.",
     description:
-      "AI-powered business transformation and technology consulting for growing businesses and enterprise teams across India, UAE and the Middle East.",
+      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East.",
     url: "/",
     siteName: "PixelLift Solutions",
     type: "website",
@@ -58,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PixelLift Solutions | Technology That Moves Business Forward.",
     description:
-      "AI-powered business transformation and technology consulting for growing businesses and enterprise teams across India, UAE and the Middle East."
+      "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East."
   },
   robots: {
     index: true,
@@ -88,14 +92,16 @@ const organizationJsonLd = {
   ],
   knowsAbout: [
     "AI business automation",
-    "WhatsApp automation",
-    "Lead qualification and follow-up",
+    "WhatsApp business automation",
+    "Customer support automation",
+    "Business intelligence and Power BI dashboards",
     "Digital transformation consulting",
     "Custom web and mobile applications",
+    "SaaS product development",
     "System integration",
-    "Legacy modernisation",
-    "ITSM solutions",
-    "Digital marketing"
+    "Application modernisation",
+    "IT Service Management",
+    "Digital growth strategy"
   ],
   ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { email: process.env.NEXT_PUBLIC_CONTACT_EMAIL } : {})
 };

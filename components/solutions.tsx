@@ -17,53 +17,53 @@ const solutions = [
     icon: Bot,
     title: "AI & Business Automation",
     description:
-      "Put AI to work on the tasks that slow your business down—from customer enquiries and sales follow-ups to the documents and workflows behind the scenes.",
+      "Put AI to work on the tasks that slow your business down—from customer enquiries and support to documents, workflows and routine business processes.",
     items: [
-      "AI sales assistants",
-      "WhatsApp automation",
-      "Lead qualification & follow-up",
+      "AI assistants",
       "Customer support automation",
-      "Document & workflow automation",
-      "Custom AI assistants"
+      "WhatsApp business automation",
+      "Workflow automation",
+      "Intelligent document processing",
+      "AI-powered business processes"
     ],
     featured: true,
     cta: "Discuss AI & automation"
   },
   {
     id: "enterprise-technology",
-    label: "Build & modernize",
+    label: "Build & modernise",
     icon: Layers3,
     title: "Digital & Enterprise Technology",
     description:
-      "Build and connect the digital systems your business needs to operate efficiently today and scale with confidence tomorrow.",
+      "Build and connect the digital systems your business needs—from transformation strategy and custom applications to integration and modernisation.",
     items: [
       "Digital transformation consulting",
-      "Custom web & mobile applications",
-      "SaaS platforms",
+      "Custom web applications",
+      "Mobile application development",
+      "SaaS solutions",
       "System integration",
-      "Legacy modernization",
-      "ITSM solutions"
+      "Application modernisation",
+      "IT Service Management"
     ],
     cta: "Discuss enterprise technology"
   },
   {
-    id: "digital-marketing",
-    label: "Partner-delivered",
+    id: "business-intelligence",
+    label: "Data & growth",
     icon: ChartNoAxesCombined,
-    title: "Digital Marketing & Business Growth",
+    title: "Business Intelligence & Digital Growth",
     description:
-      "Strengthen your online presence and generate demand through our specialist marketing partner, coordinated as part of your wider growth plan.",
+      "Turn business data into clear reporting and dashboards—and strengthen digital growth with specialist implementation partners.",
     items: [
-      "SEO",
-      "Social media marketing",
-      "Google Ads",
-      "Content & creative services",
-      "Lead generation",
-      "Online brand development"
+      "Power BI dashboards",
+      "Business reporting",
+      "Data analytics",
+      "SEO & digital marketing via implementation partners",
+      "Digital business growth strategies"
     ],
     partnerNote:
-      "Delivered together with our specialist digital marketing partner, with PixelLift providing technology context and coordination.",
-    cta: "Discuss digital growth"
+      "Marketing implementation is delivered by independent partners. PixelLift provides data, technology direction and coordination; partners remain responsible for their own delivery and contractual obligations.",
+    cta: "Discuss data & growth"
   }
 ];
 
@@ -77,13 +77,13 @@ export default function Solutions({ showServicesLink = true }: SolutionsProps) {
       <div className="container">
         <div className={styles.head} data-reveal>
           <div>
-            <p className="eyebrow">Our solutions</p>
+            <p className="eyebrow">Our services</p>
             <h2 id="solutions-title" className="sectionTitle">
-              Three practice areas, built to work together.
+              Three service pillars, built to work together.
             </h2>
           </div>
           <p className={`sectionLead ${styles.lead}`}>
-            Start with the challenge that matters most. Each practice stands on its own—and they are
+            Start with the challenge that matters most. Each pillar stands on its own—and they are
             designed to reinforce each other as your needs evolve.
           </p>
         </div>

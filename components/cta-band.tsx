@@ -20,7 +20,7 @@ export default function CtaBand({ title, text, secondaryLink }: CtaBandProps) {
         </div>
         <div className={styles.actions} data-reveal>
           <Link href="/contact" className="btn btnCyan">
-            Discuss your business needs
+            Discuss Your Business Needs
             <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>
           {secondaryLink && (

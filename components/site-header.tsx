@@ -21,19 +21,19 @@ const serviceLinks = [
   {
     href: "/services#ai-automation",
     title: "AI & Business Automation",
-    description: "Assistants, WhatsApp and workflows that remove repetitive work.",
+    description: "AI assistants, customer support, WhatsApp and workflow automation.",
     icon: Bot
   },
   {
     href: "/services#enterprise-technology",
     title: "Digital & Enterprise Technology",
-    description: "Applications, integration and modernisation built to scale.",
+    description: "Transformation, custom applications, SaaS and integration.",
     icon: Layers3
   },
   {
-    href: "/services#digital-marketing",
-    title: "Digital Marketing & Business Growth",
-    description: "SEO, campaigns and lead generation with our marketing partner.",
+    href: "/services#business-intelligence",
+    title: "Business Intelligence & Digital Growth",
+    description: "Power BI dashboards, data analytics and growth through partners.",
     icon: ChartNoAxesCombined
   }
 ];
@@ -252,6 +252,15 @@ export default function SiteHeader() {
             </li>
             <li>
               <Link
+                className={navLinkClass("/solutions")}
+                href="/solutions"
+                aria-current={isActive("/solutions") ? "page" : undefined}
+              >
+                Solutions in Action
+              </Link>
+            </li>
+            <li>
+              <Link
                 className={navLinkClass("/industries")}
                 href="/industries"
                 aria-current={isActive("/industries") ? "page" : undefined}
@@ -282,7 +291,7 @@ export default function SiteHeader() {
 
         <div className={styles.actions}>
           <Link href="/contact" className={`btn btnCyan ${styles.headerCta}`}>
-            Discuss your business needs
+            Discuss Your Business Needs
             <ArrowUpRight size={16} className="btnIcon" aria-hidden="true" />
           </Link>
           <button
@@ -357,21 +366,21 @@ export default function SiteHeader() {
               <li>
                 <Link
                   className={styles.mobileLink}
-                  href="/industries"
-                  aria-current={isActive("/industries") ? "page" : undefined}
-                  onClick={mobileLinkClick("/industries")}
+                  href="/solutions"
+                  aria-current={isActive("/solutions") ? "page" : undefined}
+                  onClick={mobileLinkClick("/solutions")}
                 >
-                  Industries
+                  Solutions in Action
                 </Link>
               </li>
               <li>
                 <Link
                   className={styles.mobileLink}
-                  href="/customers"
-                  aria-current={isActive("/customers") ? "page" : undefined}
-                  onClick={mobileLinkClick("/customers")}
+                  href="/industries"
+                  aria-current={isActive("/industries") ? "page" : undefined}
+                  onClick={mobileLinkClick("/industries")}
                 >
-                  Customers &amp; partners
+                  Industries
                 </Link>
               </li>
               <li>
@@ -401,7 +410,7 @@ export default function SiteHeader() {
             className={`btn btnCyan ${styles.mobileCta}`}
             onClick={mobileLinkClick("/contact")}
           >
-            Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
+            Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
           </Link>
           <p className={styles.mobileRegion}>
             AI-powered business transformation · India · UAE · Middle East

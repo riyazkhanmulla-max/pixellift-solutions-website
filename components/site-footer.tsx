@@ -7,8 +7,8 @@ import styles from "./site-footer.module.css";
 const companyLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/solutions", label: "Solutions in Action" },
   { href: "/customers", label: "Customers & partners" },
-  { href: "/about#approach", label: "Our approach" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" }
 ];
@@ -16,14 +16,14 @@ const companyLinks = [
 const serviceLinks = [
   { href: "/services#ai-automation", label: "AI & Business Automation" },
   { href: "/services#enterprise-technology", label: "Digital & Enterprise Technology" },
-  { href: "/services#digital-marketing", label: "Digital Marketing & Business Growth" }
+  { href: "/services#business-intelligence", label: "Business Intelligence & Digital Growth" }
 ];
 
 const industryLinks = [
-  "Distribution & wholesale",
-  "Retail & e-commerce",
-  "Healthcare & hygiene",
+  "Retail & distribution",
+  "Restaurants & hospitality",
   "Financial & professional services",
+  "Outdoor advertising & media",
   "Enterprise IT operations"
 ];
 
@@ -37,8 +37,9 @@ export default function SiteFooter() {
           <div className={styles.brand}>
             <Logo href="/" />
             <p className={styles.positioning}>
-              AI-powered business transformation and technology consulting for growing businesses and
-              enterprise teams across India, UAE and the Middle East.
+              An independent technology consulting initiative helping businesses across India, UAE and the
+              Middle East transform operations, improve customer experiences and adopt practical digital
+              solutions.
             </p>
             <p className={styles.tagline}>Technology That Moves Business Forward.</p>
           </div>
@@ -104,7 +105,7 @@ export default function SiteFooter() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} PixelLift Solutions. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} PixelLift Solutions · Independent technology consulting initiative</span>
           <span>India · UAE · Middle East</span>
           <Link href="#top" className={styles.toTop}>
             Back to top <ArrowUp size={14} aria-hidden="true" />

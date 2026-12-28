@@ -1,27 +1,30 @@
 /* ==========================================================================
    PixelLift Solutions design system
-   Brand palette: Deep Navy #101B32 · White #FFFFFF · Cyan #39C9E5
-                  Light Grey #F4F6FA · Body Text #465268
-   Supporting values are tints, shades or alpha versions of those five colours.
+   Brand palette: Primary Navy #101B32 · Secondary Navy #172640 · Cyan #39C9E5
+                  White #FFFFFF · Light Background #F4F6FA
+                  Body Text #526078 · Muted Text #8290A5 · Borders #E3E8EF
+   Supporting values are tints, shades or alpha versions of those colours.
    ========================================================================== */
 
 :root {
   /* Brand palette */
   --navy: #101b32;
+  --navy-2: #172640;
   --white: #ffffff;
   --cyan: #39c9e5;
   --grey: #f4f6fa;
-  --body: #465268;
+  --body: #526078;
+  --muted: #8290a5;
+  --grey-line: #e3e8ef;
 
   /* Derived surfaces and lines */
   --navy-deep: #0b1426;
   --navy-inset: #0d1930;
-  --navy-soft: #16233d;
+  --navy-soft: #172640;
   --navy-line: rgba(255, 255, 255, 0.12);
   --navy-line-strong: rgba(255, 255, 255, 0.22);
   --on-navy: rgba(244, 246, 250, 0.82);
   --on-navy-muted: rgba(244, 246, 250, 0.6);
-  --grey-line: #dfe6ef;
   --grey-line-strong: #c8d3e0;
   --cyan-bright: #6adcf0;
   --cyan-ink: #0b7c91; /* accessible cyan for text on light surfaces */

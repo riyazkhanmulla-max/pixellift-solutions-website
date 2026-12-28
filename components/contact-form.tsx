@@ -44,13 +44,13 @@ export default function ContactForm() {
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="contact-name">
-            Full name <span aria-hidden="true">*</span>
+            Name <span aria-hidden="true">*</span>
           </label>
           <input
             id="contact-name"
             name="name"
             type="text"
-            placeholder="Your name"
+            placeholder="Your full name"
             autoComplete="name"
             required
             minLength={2}
@@ -75,18 +75,7 @@ export default function ContactForm() {
 
       <div className={styles.row}>
         <div className={styles.field}>
-          <label htmlFor="contact-company">Company</label>
-          <input
-            id="contact-company"
-            name="company"
-            type="text"
-            placeholder="Business / organization"
-            autoComplete="organization"
-            maxLength={150}
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="contact-phone">Phone / WhatsApp</label>
+          <label htmlFor="contact-phone">Phone number</label>
           <input
             id="contact-phone"
             name="phone"
@@ -96,33 +85,59 @@ export default function ContactForm() {
             maxLength={40}
           />
         </div>
+        <div className={styles.field}>
+          <label htmlFor="contact-company">Company</label>
+          <input
+            id="contact-company"
+            name="company"
+            type="text"
+            placeholder="Business / organisation"
+            autoComplete="organization"
+            maxLength={150}
+          />
+        </div>
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="contact-service">
-          What can we help you with? <span aria-hidden="true">*</span>
-        </label>
-        <select id="contact-service" name="service" required defaultValue="">
-          <option value="" disabled>
-            Select a solution
-          </option>
-          <option>AI &amp; Business Automation</option>
-          <option>Digital &amp; Enterprise Technology</option>
-          <option>Digital Marketing &amp; Business Growth</option>
-          <option>Business transformation consultation</option>
-          <option>Not sure yet – let&apos;s discuss</option>
-        </select>
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <label htmlFor="contact-industry">Industry</label>
+          <select id="contact-industry" name="industry" defaultValue="">
+            <option value="">Select your industry</option>
+            <option>Retail &amp; distribution</option>
+            <option>Restaurants &amp; hospitality</option>
+            <option>Financial &amp; professional services</option>
+            <option>Outdoor advertising &amp; media</option>
+            <option>Healthcare</option>
+            <option>Enterprise &amp; IT operations</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="contact-service">
+            Service of interest <span aria-hidden="true">*</span>
+          </label>
+          <select id="contact-service" name="service" required defaultValue="">
+            <option value="" disabled>
+              Select a service
+            </option>
+            <option>AI &amp; Business Automation</option>
+            <option>Digital &amp; Enterprise Technology</option>
+            <option>Business Intelligence &amp; Digital Growth</option>
+            <option>Digital transformation consulting</option>
+            <option>Not sure yet – let&apos;s discuss</option>
+          </select>
+        </div>
       </div>
 
       <div className={styles.field}>
         <label htmlFor="contact-details">
-          Tell us a little about your requirement <span aria-hidden="true">*</span>
+          Business challenge / message <span aria-hidden="true">*</span>
         </label>
         <textarea
           id="contact-details"
           name="details"
           rows={4}
-          placeholder="What would you like to improve, automate or build?"
+          placeholder="Describe the challenge you're facing or the outcome you have in mind."
           required
           minLength={10}
           maxLength={4000}

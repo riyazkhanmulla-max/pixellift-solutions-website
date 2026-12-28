@@ -34,7 +34,7 @@ export default function Hero() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <p className={`eyebrow eyebrowLight ${styles.anim}`} style={delay(0)}>
-            AI &amp; business transformation
+            AI-powered business transformation &amp; technology consulting
           </p>
 
           <h1 id="hero-title" className={`${styles.title} ${styles.anim}`} style={delay(80)}>
@@ -48,20 +48,20 @@ export default function Hero() {
           </h1>
 
           <p className={`${styles.lead} ${styles.anim}`} style={delay(160)}>
-            PixelLift Solutions combines AI, automation and enterprise technology to improve how your
-            business sells, serves and operates—so you can move faster, with more clarity and less friction.
+            We help businesses transform operations, improve customer experiences and unlock new
+            opportunities through intelligent technology, custom software and business automation.
           </p>
           <p className={`${styles.body} ${styles.anim}`} style={delay(210)}>
-            Practical, business-first transformation for growing companies and enterprise teams across
-            India, UAE and the Middle East.
+            Practical, business-first consulting for small and medium businesses and growing enterprises
+            across India, UAE and the Middle East.
           </p>
 
           <div className={`${styles.actions} ${styles.anim}`} style={delay(260)}>
             <Link href="/contact" className="btn btnCyan">
-              Discuss your business needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
+              Discuss Your Business Needs <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
             </Link>
             <Link href="/#solutions" className="btn btnOutline">
-              Explore our solutions <ArrowDown size={16} aria-hidden="true" />
+              Explore Our Solutions <ArrowDown size={16} aria-hidden="true" />
             </Link>
           </div>
 

@@ -1,3 +1,4 @@
+import AboutPixelLift from "@/components/about-pixellift";
 import Approach from "@/components/approach";
 import Challenges from "@/components/challenges";
 import ContactSection from "@/components/contact-section";
@@ -6,6 +7,7 @@ import Hero from "@/components/hero";
 import Industries from "@/components/industries";
 import InsightsSection from "@/components/insights-section";
 import MissionVision from "@/components/mission-vision";
+import ProjectsShowcase from "@/components/projects-showcase";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import Solutions from "@/components/solutions";
@@ -18,9 +20,11 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <Challenges />
+        <AboutPixelLift />
         <MissionVision tone="dark" />
         <Solutions />
+        <ProjectsShowcase />
+        <Challenges />
         <Workflow />
         <Industries />
         <WhyPixelLift />

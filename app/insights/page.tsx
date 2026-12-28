@@ -28,7 +28,7 @@ export default function InsightsPage() {
         <CtaBand
           title="Have a challenge worth exploring?"
           text="If something you've read here sounds like your business, let's talk it through. We'll tell you honestly whether technology can help—and where to start."
-          secondaryLink={{ href: "/services", label: "Explore our services" }}
+          secondaryLink={{ href: "/services", label: "Explore Our Solutions" }}
         />
       </main>
       <SiteFooter />

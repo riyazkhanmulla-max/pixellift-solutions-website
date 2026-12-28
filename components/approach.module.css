@@ -59,6 +59,23 @@
   color: var(--body);
 }
 
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: clamp(32px, 4vw, 44px);
+  max-width: 52em;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cyan-ink);
+}
+
 .banner {
   display: flex;
   flex-wrap: wrap;
@@ -105,7 +122,13 @@
 
 @media (min-width: 1080px) {
   .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 36px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 26px;
+  }
+}
+
+@media (max-width: 679px) {
+  .step {
+    padding-top: 22px;
   }
 }

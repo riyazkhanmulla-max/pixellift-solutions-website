@@ -23,14 +23,14 @@ export default function IndustriesPage() {
           crumb="Industries"
           title="Deep context for the sector you work in."
           lead="Every industry has its own rhythm—how enquiries arrive, how orders move, how customers expect to be served. We start there, then bring practical AI and technology to the workflows that matter most."
-          primaryCta={{ href: "/contact", label: "Discuss your business needs" }}
-          secondaryCta={{ href: "/services", label: "Explore our services" }}
+          primaryCta={{ href: "/contact", label: "Discuss Your Business Needs" }}
+          secondaryCta={{ href: "/services", label: "Explore Our Solutions" }}
         />
         <Industries showIndustriesLink={false} />
         <CtaBand
           title="Don't see your industry listed?"
           text="Our methods aren't limited to five sectors. If your business runs on enquiries, orders, documents and follow-ups, there's a practical place to start."
-          secondaryLink={{ href: "/services", label: "Explore our services" }}
+          secondaryLink={{ href: "/services", label: "Explore Our Solutions" }}
         />
       </main>
       <SiteFooter />

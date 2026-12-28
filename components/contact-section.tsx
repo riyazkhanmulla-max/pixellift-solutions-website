@@ -22,9 +22,9 @@ export default function ContactSection() {
               Tell us what&apos;s slowing your business down. We&apos;ll help you see what&apos;s possible.
             </h2>
             <p className={`sectionLead leadLight ${styles.lead}`}>
-              Share the challenge you&apos;re facing or the outcome you have in mind. We&apos;ll take the
-              time to understand your requirement and come back with a sensible next step—no jargon, no
-              pressure.
+              Share the business challenge you&apos;re facing or the outcome you have in mind. We&apos;ll
+              take the time to understand how your business works today and come back with a sensible next
+              step—no jargon, no pressure.
             </p>
 
             <div className={styles.direct}>
