@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description:
-    "Practical perspectives on AI, automation and digital transformation for leaders who want results, not buzzwords—from the PixelLift Solutions team.",
+    "Practical perspectives on AI, automation and digital transformation for leaders who want results, not buzzwords—from the PixeLift Solutions team.",
   path: "/insights"
 });
 

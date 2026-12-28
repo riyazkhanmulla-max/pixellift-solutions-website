@@ -65,7 +65,7 @@ export default function Challenges() {
                 <p>{pain}</p>
               </div>
               <div className={styles.change}>
-                <span className={styles.changeLabel}>With PixelLift</span>
+                <span className={styles.changeLabel}>With PixeLift Solutions</span>
                 <p>{change}</p>
               </div>
             </li>

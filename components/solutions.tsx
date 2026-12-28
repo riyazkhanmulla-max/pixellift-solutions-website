@@ -62,7 +62,7 @@ const solutions = [
       "Digital business growth strategies"
     ],
     partnerNote:
-      "Marketing implementation is delivered by independent partners. PixelLift provides data, technology direction and coordination; partners remain responsible for their own delivery and contractual obligations.",
+      "Marketing implementation is delivered by independent partners. PixeLift Solutions provides data, technology direction and coordination; partners remain responsible for their own delivery and contractual obligations.",
     cta: "Discuss data & growth"
   }
 ];

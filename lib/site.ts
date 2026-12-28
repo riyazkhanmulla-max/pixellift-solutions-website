@@ -11,7 +11,7 @@ export function pageMetadata({
   description: string;
   path: string;
 }): Metadata {
-  const fullTitle = `${title} | PixelLift Solutions`;
+  const fullTitle = `${title} | PixeLift Solutions`;
 
   return {
     title,
@@ -21,7 +21,7 @@ export function pageMetadata({
       title: fullTitle,
       description,
       url: path,
-      siteName: "PixelLift Solutions",
+      siteName: "PixeLift Solutions",
       type: "website",
       locale: "en_US"
     },

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Customers & Partners",
   description:
-    "Meet the customers and partners who work with PixelLift Solutions—from Pune's Loksewa Social Foundation to Target Advertising and technology specialists across India.",
+    "Meet the customers and partners who work with PixeLift Solutions—from Pune's Loksewa Social Foundation to Target Advertising and technology specialists across India.",
   path: "/customers"
 });
 
@@ -28,7 +28,7 @@ export default function CustomersPage() {
         <CtaBand
           title="Let's make you our next success story."
           text="Whether you're starting with one workflow or planning a wider transformation, we'll take the time to understand where your business is today."
-          secondaryLink={{ href: "/about", label: "About PixelLift" }}
+          secondaryLink={{ href: "/about", label: "About PixeLift Solutions" }}
         />
       </main>
       <SiteFooter />

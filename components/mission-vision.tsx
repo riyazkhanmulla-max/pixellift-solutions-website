@@ -34,7 +34,7 @@ export default function MissionVision({ tone = "light" }: MissionVisionProps) {
         <div className={styles.head} data-reveal>
           <p className={`eyebrow ${dark ? "eyebrowLight" : ""}`}>Mission &amp; vision</p>
           <h2 id="mission-vision-title" className={`sectionTitle ${styles.title}`}>
-            Why PixelLift exists.
+            Why PixeLift Solutions exists.
           </h2>
         </div>
 

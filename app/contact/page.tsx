@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Talk to PixelLift Solutions about AI automation, enterprise technology or digital growth. Tell us what's slowing your business down and we'll suggest a practical next step.",
+    "Talk to PixeLift Solutions about AI automation, enterprise technology or digital growth. Tell us what's slowing your business down and we'll suggest a practical next step.",
   path: "/contact"
 });
 

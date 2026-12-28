@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: path,
       type: "article",
       publishedTime: new Date(article.date).toISOString(),
-      authors: ["PixelLift Solutions"],
+      authors: ["PixeLift Solutions"],
       images: [
         {
           url: article.image.src,
@@ -108,8 +108,8 @@ export default async function InsightArticlePage({ params }: PageProps) {
     mainEntityOfPage: { "@type": "WebPage", "@id": `${siteUrl}/insights/${article.slug}` },
     image: [`${siteUrl}${article.image.src}`],
     articleSection: article.category,
-    author: { "@type": "Organization", name: "PixelLift Solutions", url: siteUrl },
-    publisher: { "@type": "Organization", name: "PixelLift Solutions", url: siteUrl }
+    author: { "@type": "Organization", name: "PixeLift Solutions", url: siteUrl },
+    publisher: { "@type": "Organization", name: "PixeLift Solutions", url: siteUrl }
   };
 
   return (
@@ -158,7 +158,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
                     </li>
                   ))}
                 </ul>
-                <p className={styles.asideNote}>Written by the PixelLift Solutions team.</p>
+                <p className={styles.asideNote}>Written by the PixeLift Solutions team.</p>
               </div>
             </aside>
 

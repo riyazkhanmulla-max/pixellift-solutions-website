@@ -105,7 +105,7 @@ export default function SiteFooter() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} PixelLift Solutions · Independent technology consulting initiative</span>
+          <span>© {new Date().getFullYear()} PixeLift Solutions · Independent technology consulting initiative</span>
           <span>India · UAE · Middle East</span>
           <Link href="#top" className={styles.toTop}>
             Back to top <ArrowUp size={14} aria-hidden="true" />

@@ -30,7 +30,7 @@ export default function ProjectsShowcase() {
           <div className={styles.headSide}>
             <p className="sectionLead leadLight">
               Selected software products, application development initiatives and technology solution
-              concepts from PixelLift Solutions—each presented with clarity about what exists today.
+              concepts from PixeLift Solutions—each presented with clarity about what exists today.
             </p>
             <Link href="/solutions" className={`textLink textLinkLight ${styles.headLink}`}>
               View all case studies <ArrowRight size={16} className="btnIcon" aria-hidden="true" />

@@ -51,7 +51,7 @@ const experienceAreas = [
 const responsibilities = [
   {
     icon: Handshake,
-    title: "PixelLift is responsible for",
+    title: "PixeLift Solutions is responsible for",
     items: [
       "Understanding the business and its challenges",
       "Assessing systems, processes and opportunities",
@@ -84,7 +84,7 @@ export default function Leadership() {
           </div>
           <div className={styles.intro}>
             <p>
-              PixelLift Solutions is an independent technology consulting initiative led by a technology
+              PixeLift Solutions is an independent technology consulting initiative led by a technology
               consultant with approximately 30 years of professional IT experience—across enterprise
               technology, software development, IT Service Management, global technical support, service
               delivery, process improvement and business technology transformation.
@@ -113,7 +113,7 @@ export default function Leadership() {
             <p className={`eyebrow eyebrowLight`}>Working with partners</p>
             <h3>Clear roles. Clear responsibilities.</h3>
             <p>
-              Where specialist implementation is needed, PixelLift connects you with suitable independent
+              Where specialist implementation is needed, PixeLift Solutions connects you with suitable independent
               implementation partners. We guide the engagement and keep the technology direction aligned
               with your business—while each partner remains responsible for its own delivery and
               contractual obligations with you.

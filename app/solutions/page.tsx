@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Solutions in Action",
   description:
-    "Explore selected software products, application development initiatives and technology solution concepts from PixelLift Solutions—from restaurant POS and outdoor advertising SaaS to loan facilitation and personal finance.",
+    "Explore selected software products, application development initiatives and technology solution concepts from PixeLift Solutions—from restaurant POS and outdoor advertising SaaS to loan facilitation and personal finance.",
   path: "/solutions"
 });
 
@@ -22,7 +22,7 @@ export default function SolutionsInActionPage() {
           eyebrow="Solutions in action"
           crumb="Solutions in Action"
           title="Technology Solutions Built Around Real Business Needs."
-          lead="Explore selected software products, application development initiatives and technology solution concepts from PixelLift Solutions."
+          lead="Explore selected software products, application development initiatives and technology solution concepts from PixeLift Solutions."
           primaryCta={{ href: "/contact", label: "Discuss Your Business Needs" }}
           secondaryCta={{ href: "/services", label: "Explore Our Services" }}
         />

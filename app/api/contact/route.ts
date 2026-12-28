@@ -59,7 +59,7 @@ export async function POST(request: Request) {
         reply_to: email,
         subject: `Website enquiry: ${service} – ${name}`,
         text: [
-          "New enquiry from the PixelLift Solutions website",
+          "New enquiry from the PixeLift Solutions website",
           "",
           `Name: ${name}`,
           `Email: ${email}`,

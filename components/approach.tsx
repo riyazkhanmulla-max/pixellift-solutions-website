@@ -60,7 +60,7 @@ export default function Approach() {
 
         <p className={styles.note} data-reveal>
           <Info size={15} aria-hidden="true" />
-          PixelLift leads consulting and coordination across every stage. Where implementation is delivered
+          PixeLift Solutions leads consulting and coordination across every stage. Where implementation is delivered
           by independent partners, they remain responsible for their own delivery and contractual
           obligations with you.
         </p>

@@ -27,7 +27,7 @@ const customers: Organisation[] = [
     name: "Vitesse Technology",
     sector: "Technology services",
     description:
-      "A technology services provider that works with PixelLift on IT and digital projects."
+      "A technology services provider that works with PixeLift Solutions on IT and digital projects."
   }
 ];
 

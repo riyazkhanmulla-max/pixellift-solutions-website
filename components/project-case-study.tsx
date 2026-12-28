@@ -313,7 +313,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
               <span className={styles.moreDirection}>
                 Discuss your project <ArrowUpRight size={15} aria-hidden="true" />
               </span>
-              <strong>Talk to PixelLift</strong>
+              <strong>Talk to PixeLift Solutions</strong>
             </Link>
           )}
         </div>

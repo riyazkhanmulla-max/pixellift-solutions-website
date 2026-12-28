@@ -52,7 +52,7 @@ export const projects: Project[] = [
     overview: {
       heading: "A single system for the daily rhythm of a restaurant.",
       paragraphs: [
-        "Restaurant POS & Management System is a PixelLift software product created for restaurants that still run their day across separate billing tools, paper tickets and spreadsheets. It brings the core operations of a restaurant into one structured application, with an ordering interface designed for busy service hours.",
+        "Restaurant POS & Management System is a PixeLift Solutions software product created for restaurants that still run their day across separate billing tools, paper tickets and spreadsheets. It brings the core operations of a restaurant into one structured application, with an ordering interface designed for busy service hours.",
         "The product is being shaped around the way restaurants actually work: quick billing at the counter, a clear order record that the kitchen can rely on, menu control that owners can manage themselves, and reporting that shows how the day went."
       ]
     },
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     seo: {
       title: "Restaurant POS & Management System",
       description:
-        "A PixelLift software product designed to digitise restaurant operations with point of sale, order management, menu management and sales reporting."
+        "A PixeLift Solutions software product designed to digitise restaurant operations with point of sale, order management, menu management and sales reporting."
     }
   },
   {
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     overview: {
       heading: "One operating system for hoarding inventory and bookings.",
       paragraphs: [
-        "Outdoor Advertising Management SaaS is a multi-tenant platform in active development at PixelLift. It is designed for hoarding and outdoor media businesses that manage a portfolio of sites and a steady flow of booking requests, and want to replace spreadsheets, calls and paper files with a structured system.",
+        "Outdoor Advertising Management SaaS is a multi-tenant platform in active development at PixeLift Solutions. It is designed for hoarding and outdoor media businesses that manage a portfolio of sites and a steady flow of booking requests, and want to replace spreadsheets, calls and paper files with a structured system.",
         "Each business works in its own tenant, with its own inventory, customers and bookings—making the platform suitable for independent operators as well as larger outdoor media firms."
       ]
     },
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     seo: {
       title: "Outdoor Advertising Management SaaS",
       description:
-        "A multi-tenant SaaS platform in development at PixelLift for outdoor advertising and hoarding businesses—managing inventory, customers, booking requests, bookings, renewals and availability."
+        "A multi-tenant SaaS platform in development at PixeLift Solutions for outdoor advertising and hoarding businesses—managing inventory, customers, booking requests, bookings, renewals and availability."
     }
   },
   {
@@ -319,7 +319,7 @@ export const projects: Project[] = [
     overview: {
       heading: "A structured pipeline from first enquiry to disbursement.",
       paragraphs: [
-        "Digital Loan Facilitation Platform is a solution concept developed by PixelLift for loan facilitators and financial service intermediaries. It is not a deployed customer system: it is a designed approach to a problem that facilitators describe consistently.",
+        "Digital Loan Facilitation Platform is a solution concept developed by PixeLift Solutions for loan facilitators and financial service intermediaries. It is not a deployed customer system: it is a designed approach to a problem that facilitators describe consistently.",
         "The concept centres on a single pipeline that follows each borrower from first enquiry through documentation and bank submission to sanction and disbursement—so nothing depends on individual memory or scattered files."
       ]
     },
@@ -425,7 +425,7 @@ export const projects: Project[] = [
     seo: {
       title: "Digital Loan Facilitation Platform",
       description:
-        "A solution concept by PixelLift for loan facilitators and financial intermediaries—organising borrowers, documentation, bank coordination, sanction and disbursement tracking."
+        "A solution concept by PixeLift Solutions for loan facilitators and financial intermediaries—organising borrowers, documentation, bank coordination, sanction and disbursement tracking."
     }
   },
   {
@@ -446,7 +446,7 @@ export const projects: Project[] = [
     overview: {
       heading: "Everyday money, clearly understood.",
       paragraphs: [
-        "HisabBook is a mobile application in development at PixelLift, focused on the everyday money questions people ask: where did this month go, what is due next, and how much is left on each loan?",
+        "HisabBook is a mobile application in development at PixeLift Solutions, focused on the everyday money questions people ask: where did this month go, what is due next, and how much is left on each loan?",
         "The product combines day-to-day expense tracking with practical loan and repayment management—including part-payments and repayment schedules—in one mobile app."
       ]
     },
@@ -556,7 +556,7 @@ export const projects: Project[] = [
     seo: {
       title: "HisabBook Personal Finance Application",
       description:
-        "HisabBook is a personal finance and loan management mobile app in development at PixelLift—tracking income, expenses, bills, EMIs, part-payments and repayment schedules."
+        "HisabBook is a personal finance and loan management mobile app in development at PixeLift Solutions—tracking income, expenses, bills, EMIs, part-payments and repayment schedules."
     }
   }
 ];

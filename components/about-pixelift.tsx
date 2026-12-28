@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, AppWindow, Bot, ChartNoAxesCombined, Compass, Route, Server } from "lucide-react";
-import styles from "./about-pixellift.module.css";
+import styles from "./about-pixelift.module.css";
 
 const focusAreas = [
   {
@@ -35,21 +35,21 @@ const focusAreas = [
   }
 ];
 
-export default function AboutPixelLift() {
+export default function AboutPixeLift() {
   return (
-    <section id="about-pixellift" className={`section ${styles.about}`} aria-labelledby="about-pixellift-title">
+    <section id="about-pixelift" className={`section ${styles.about}`} aria-labelledby="about-pixelift-title">
       <div className="container">
         <div className={styles.head}>
           <div data-reveal>
-            <p className="eyebrow">About PixelLift</p>
-            <h2 id="about-pixellift-title" className="sectionTitle">
+            <p className="eyebrow">About PixeLift Solutions</p>
+            <h2 id="about-pixelift-title" className="sectionTitle">
               An <em className={styles.accent}>independent</em> technology consulting initiative.
             </h2>
           </div>
 
           <div className={styles.intro} data-reveal>
             <p>
-              PixelLift Solutions is an independent technology consulting initiative focused on helping
+              PixeLift Solutions is an independent technology consulting initiative focused on helping
               businesses identify technology opportunities, improve operational efficiency and adopt
               practical digital solutions.
             </p>
@@ -58,12 +58,12 @@ export default function AboutPixelLift() {
               independent implementation capabilities.
             </p>
             <Link href="/about" className="textLink">
-              More about PixelLift <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+              More about PixeLift Solutions <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <ul className={styles.focus} aria-label="What PixelLift emphasises">
+        <ul className={styles.focus} aria-label="What PixeLift Solutions emphasises">
           {focusAreas.map(({ icon: Icon, title, text }) => (
             <li key={title} className={styles.item} data-reveal>
               <span className={styles.icon} aria-hidden="true">

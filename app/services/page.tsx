@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Explore PixelLift Solutions' three service pillars: AI and business automation, digital and enterprise technology, and business intelligence and digital growth delivered with independent implementation partners.",
+    "Explore PixeLift Solutions' three service pillars: AI and business automation, digital and enterprise technology, and business intelligence and digital growth delivered with independent implementation partners.",
   path: "/services"
 });
 

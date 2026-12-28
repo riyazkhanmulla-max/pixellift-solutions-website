@@ -1,10 +1,10 @@
-# PixelLift Solutions Website
+# PixeLift Solutions Website
 
 A responsive, AI-first business transformation website built with Next.js, React and TypeScript.
 
 ## Included in the current site
 
-- Premium responsive homepage: hero, business challenges, three solution pillars, connected workflow, interactive industry explorer, why PixelLift, approach, insights and contact
+- Premium responsive homepage: hero, business challenges, three solution pillars, connected workflow, interactive industry explorer, why PixeLift Solutions, approach, insights and contact
 - Editorial insights section with three in-depth articles served from `/insights/[slug]` (statically generated)
 - AI & Business Automation, Digital & Enterprise Technology, and partner-led Digital Marketing positioning
 - Contact enquiry form with server-side validation (unchanged `/api/contact` route)
@@ -40,7 +40,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=hello@yourdomain.com
 
 RESEND_API_KEY=re_xxxxxxxxx
 CONTACT_TO_EMAIL=hello@yourdomain.com
-CONTACT_FROM_EMAIL=PixelLift Website <website@yourdomain.com>
+CONTACT_FROM_EMAIL=PixeLift Solutions Website <website@yourdomain.com>
 ```
 
 - WhatsApp number: digits only, including country code, no plus sign or spaces.

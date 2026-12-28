@@ -11,16 +11,16 @@ const instrumentSans = Instrument_Sans({
 });
 
 const siteDescription =
-  "PixelLift Solutions is an independent technology consulting initiative helping businesses across India, UAE and the Middle East transform operations, improve customer experiences and grow through AI, custom software and business intelligence.";
+  "PixeLift Solutions is an independent technology consulting initiative helping businesses across India, UAE and the Middle East transform operations, improve customer experiences and grow through AI, custom software and business intelligence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "PixelLift Solutions | Make Your Business Smarter. Faster. Better.",
-    template: "%s | PixelLift Solutions"
+    default: "PixeLift Solutions | Make Your Business Smarter. Faster. Better.",
+    template: "%s | PixeLift Solutions"
   },
   description: siteDescription,
-  applicationName: "PixelLift Solutions",
+  applicationName: "PixeLift Solutions",
   keywords: [
     "AI business automation",
     "technology consulting",
@@ -38,21 +38,21 @@ export const metadata: Metadata = {
     "UAE",
     "Middle East"
   ],
-  authors: [{ name: "PixelLift Solutions", url: siteUrl }],
-  creator: "PixelLift Solutions",
+  authors: [{ name: "PixeLift Solutions", url: siteUrl }],
+  creator: "PixeLift Solutions",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "PixelLift Solutions | Technology That Moves Business Forward.",
+    title: "PixeLift Solutions | Technology That Moves Business Forward.",
     description:
       "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East.",
     url: "/",
-    siteName: "PixelLift Solutions",
+    siteName: "PixeLift Solutions",
     type: "website",
     locale: "en_US"
   },
   twitter: {
     card: "summary_large_image",
-    title: "PixelLift Solutions | Technology That Moves Business Forward.",
+    title: "PixeLift Solutions | Technology That Moves Business Forward.",
     description:
       "AI-powered business transformation and technology consulting for small and medium businesses and growing enterprises across India, UAE and the Middle East."
   },
@@ -73,7 +73,7 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "PixelLift Solutions",
+  name: "PixeLift Solutions",
   url: siteUrl,
   description: siteDescription,
   slogan: "Technology That Moves Business Forward.",

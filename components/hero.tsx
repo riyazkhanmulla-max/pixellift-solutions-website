@@ -79,7 +79,7 @@ export default function Hero() {
           className={`${styles.visual} ${styles.anim}`}
           style={delay(200)}
           role="img"
-          aria-label="Illustration of the PixelLift AI operations layer: WhatsApp, email, web and CRM channels feed an AI assistant that qualifies an enquiry and updates the sales pipeline automatically."
+          aria-label="Illustration of the PixeLift Solutions AI operations layer: WhatsApp, email, web and CRM channels feed an AI assistant that qualifies an enquiry and updates the sales pipeline automatically."
         >
           <div className={styles.console}>
             <div className={styles.consoleTop}>

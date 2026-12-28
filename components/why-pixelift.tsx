@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Cog, Compass, TrendingUp, UserCheck } from "lucide-react";
-import styles from "./why-pixellift.module.css";
+import styles from "./why-pixelift.module.css";
 
 const principles = [
   {
@@ -32,28 +32,28 @@ const improvements = [
   "Clearer visibility"
 ];
 
-type WhyPixelLiftProps = {
+type WhyPixeLiftProps = {
   showAboutLink?: boolean;
 };
 
-export default function WhyPixelLift({ showAboutLink = true }: WhyPixelLiftProps) {
+export default function WhyPixeLift({ showAboutLink = true }: WhyPixeLiftProps) {
   return (
     <section id="about" className={`section ${styles.why} darkSurface`} aria-labelledby="why-title">
       <div className={`container ${styles.container}`}>
         <div className={styles.layout}>
           <div className={styles.intro} data-reveal>
-            <p className="eyebrow eyebrowLight">Why PixelLift</p>
+            <p className="eyebrow eyebrowLight">Why PixeLift Solutions</p>
             <h2 id="why-title" className={`sectionTitle ${styles.title}`}>
               We measure technology by how well your business runs.
             </h2>
             <p className={`sectionLead leadLight ${styles.lead}`}>
               Plenty of partners can build software. Fewer take the time to understand how your business
-              wins work, serves customers and makes decisions. That understanding is where every PixelLift
+              wins work, serves customers and makes decisions. That understanding is where every PixeLift Solutions
               engagement starts—and why our solutions get used.
             </p>
             {showAboutLink && (
               <Link href="/about" className={`textLink textLinkLight ${styles.more}`}>
-                More about PixelLift <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
+                More about PixeLift Solutions <ArrowRight size={16} className="btnIcon" aria-hidden="true" />
               </Link>
             )}
           </div>
