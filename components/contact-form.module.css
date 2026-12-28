@@ -143,6 +143,11 @@
   }
 }
 
+/* Select options are longer than half a column can show, so these stay full width. */
+.row.rowStack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media (max-width: 420px) {
   .submit {
     width: 100%;

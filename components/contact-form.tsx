@@ -98,7 +98,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className={styles.row}>
+      <div className={`${styles.row} ${styles.rowStack}`}>
         <div className={styles.field}>
           <label htmlFor="contact-industry">Industry</label>
           <select id="contact-industry" name="industry" defaultValue="">

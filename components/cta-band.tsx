@@ -16,18 +16,22 @@ export default function CtaBand({ title, text, secondaryLink }: CtaBandProps) {
           <h2 id="cta-band-title" className={styles.title}>
             {title}
           </h2>
-          <p className={`sectionLead leadLight ${styles.text}`}>{text}</p>
         </div>
-        <div className={styles.actions} data-reveal>
-          <Link href="/contact" className="btn btnCyan">
-            Discuss Your Business Needs
-            <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
-          </Link>
-          {secondaryLink && (
-            <Link href={secondaryLink.href} className="btn btnOutline">
-              {secondaryLink.label}
+        <div className={styles.content}>
+          <p className={`sectionLead leadLight ${styles.text}`} data-reveal>
+            {text}
+          </p>
+          <div className={styles.actions} data-reveal>
+            <Link href="/contact" className="btn btnCyan">
+              Discuss Your Business Needs
+              <ArrowRight size={17} className="btnIcon" aria-hidden="true" />
             </Link>
-          )}
+            {secondaryLink && (
+              <Link href={secondaryLink.href} className="btn btnOutline">
+                {secondaryLink.label}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

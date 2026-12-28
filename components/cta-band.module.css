@@ -18,16 +18,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(18px, 2.6vw, 30px);
 }
 
 .title {
-  max-width: 20em;
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.012em;
   text-wrap: balance;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .text {
@@ -41,7 +46,7 @@
 }
 
 @media (min-width: 960px) {
-  .inner {
+  .content {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
